@@ -137,6 +137,7 @@ const researchWorks: ResearchWork[] = [
     image: '/images/zoomable_uist2026poster.jpg',
     descriptionKey: 'warpingWorkspaceDescription',
     url: 'https://doi.org/10.1145/3830397.3841893',
+    arxivUrl: 'https://arxiv.org/abs/2610.28712',
     jsonLd: {
       description: 'Teleoperation in a warped space with adjustable reach mapping for humanoid robots',
       datePublished: '2026',
