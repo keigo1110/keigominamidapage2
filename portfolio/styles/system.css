@@ -1,0 +1,53 @@
+.sky.solar{aspect-ratio:1.57;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;-webkit-user-select:none}
+.solar.grabbing,.solar.grabbing .orb{cursor:grabbing}
+.solar .rings{transform:none}
+.solar .orb{left:50%;top:47.7%;width:31.5%;will-change:transform;touch-action:pan-y pinch-zoom}
+.solar .orb .flag{display:none}
+.solar .orb .tag{
+ top:50%;left:50%;bottom:auto;line-height:1.45;letter-spacing:.04em;padding:4px 0;
+ font-size:clamp(13px,1.99cqw,20px);font-weight:480;width:max-content;
+ text-shadow:0 1px 3px #000,0 0 8px #000,0 2px 15px black;will-change:transform;
+}
+.solar .tag:before{content:"";border-radius:50%;background:var(--gold);width:.32em;height:.32em;box-shadow:0 0 9px #ffda85ac;flex:none}
+.solar .orb::before{box-shadow:0 0 29px #b8d3f027}
+.sun{position:absolute;width:16%;aspect-ratio:1;pointer-events:none;left:50%;top:47.7%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffdf2 0 1%,#ffffdb 1.3%,#ffde90 2%,#ffc96685 4%,#faac5536 12%,#ef802b0a 45%,transparent 70%)}
+.sun:before,.sun:after{content:'';height:1px;position:absolute;top:50%;width:100%;transform:rotate(-16deg);background:linear-gradient(90deg,transparent 8%,#ffc18258 45%,#fffce9 50%,#ffc18258 55%,transparent 92%)}
+.sun:after{transform:rotate(64deg) scaleX(.46);opacity:.66}
+.reignite,.solar .controlCloud{position:absolute;right:0;bottom:-2px;z-index:10;width:38px;height:38px;display:grid;place-items:center;color:#a1a2ab;cursor:pointer;border-radius:50%}
+.reignite{right:38px}
+.reignite:hover,.solar .controlCloud:hover{color:#fff;background:#ffffff13}
+.reignite svg{width:23px;height:23px}
+.extra #starMap{display:grid;place-items:center;width:42px;height:42px;margin-inline:-9px;border-radius:50%;font-size:.94em}
+#starMap[aria-expanded=true]{background:radial-gradient(circle at 38% 8%,#ffe8bb25,#eabc6a0d);box-shadow:inset 0 0 0 1px #fde2aa36}
+#starMap[aria-expanded=true] svg{filter:drop-shadow(0 0 6px #ffcc6560)}
+#starMap svg{height:1.52em;width:1.52em;color:var(--gold);transition:transform .5s ease-in-out}
+#starMap:hover svg{transform:rotate(44deg)}
+:root.still .reignite{display:none}
+@media(min-width:731px) and (max-width:890px){
+ .sky.solar{aspect-ratio:1.17}.solar .orb{width:35%}
+ .extra{gap:15px}.tabs a{padding-inline:.78em}
+}
+@media(max-width:730px){
+ .hero:has(.solar) .sky.solar{aspect-ratio:1.24}
+ .solar .orb{width:35%}
+ .solar .orb .tag{font-size:clamp(11.5px,3.19vw,14px);letter-spacing:0}
+ .solar .controlCloud,.solar .reignite{bottom:-31px}.hero:has(.solar){padding-bottom:47px}
+ .solar .controlCloud{right:-7px}.solar .reignite{right:28px}
+ .extra{gap:17px}
+ #rota .rt-launch{right:calc(5vw + 101px)}
+ #starMap svg{width:21px;height:21px}
+}
+@media(max-width:365px){
+ .extra{gap:12px}
+ #rota .rt-launch{right:calc(5vw + 92px)}
+ .solar .orb .tag{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.solar .controlCloud,.reignite{display:none}}
+
+.planetView:has(.dense) .pager span{position:relative}
+.planetView:has(.dense) .pager span:after,.planetView:has(.dense) .pager span:before{content:"";position:absolute;left:0;right:0;bottom:-4px;border-radius:2px;background:#fff2;height:1.5px}
+.planetView:has(.dense) .pager span:after{background:var(--gold);transform-origin:left;transform:scaleX(var(--progress,0))}
+@media(prefers-reduced-motion:reduce){.planetView:has(.dense) .pager span:after,.planetView:has(.dense) .pager span:before{display:none}}
+
+.art .statement span{display:inline-block;max-width:100%;text-wrap:pretty}
+@media(max-width:390px){.art .statement span:last-child{font-size:clamp(14px,4vw,15px)}}

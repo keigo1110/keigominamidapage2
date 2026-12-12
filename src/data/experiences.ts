@@ -241,7 +241,8 @@ const EXPERIENCE_DATA: Experience[] = [
     category: 'research',
     track: 'community',
     links: [
-      { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda17/', type: 'publication', primary: true },
+      { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda18/', type: 'publication', primary: true },
+      { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda17/', type: 'publication', primary: false },
       { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda16/', type: 'publication', primary: false },
       { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda15/', type: 'publication', primary: false },
       { text: "", url: 'https://edist.ne.jp/mast/ichiro_tsuda14/', type: 'publication', primary: false },
@@ -580,6 +581,7 @@ const TRANSLATION_MAPPING = {
     title: 'experience8',
     position: 'experience8Description',
     links: [
+      'experience8Link8',
       'experience8Link7',
       'experience8Link6',
       'experience8Link5',

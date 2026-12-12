@@ -198,6 +198,7 @@ In the future where informatization progresses, what we face is whether to be sw
     experience8Link5: 'Ichiro Tsuda’s Senya Sensatsu Edition ⑮: Linking heaven and earth in The Cosmos and Elementary Particles',
     experience8Link6: 'Ichiro Tsuda’s Senya Sensatsu Edition ⑯: Unraveling the magic of letters in Kotobazuke',
     experience8Link7: 'Ichiro Tsuda’s Senya Sensatsu Edition ⑰: Unraveling entropy and information in The Cosmos and Elementary Particles',
+    experience8Link8: 'Ichiro Tsuda’s Senya Sensatsu Edition ⑱: Unraveling associative memory in A Boy’s Melancholy',
     experience9: 'Sony CSL',
     experience9Description: 'Research Assistant',
     experience9Date: 'June 2026 -',

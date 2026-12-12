@@ -3,18 +3,28 @@ import { NextResponse } from 'next/server'
 import {
   getAgentGuide,
   normalizeAgentLanguage,
+  normalizeAgentRoute,
   type AgentGuideRequest,
 } from '@/components/portfolio-agent/agentContent'
 import { PORTFOLIO_AGENT_MAX_OUTPUT_TOKENS } from '@/components/portfolio-agent/content/agentPersona'
 import { buildPortfolioAgentPrompt } from '@/components/portfolio-agent/content/chatPrompt'
 import { buildRetrievalQuery } from '@/components/portfolio-agent/content/retrieval'
+import {
+  buildMapPrompt,
+  mapFormat,
+  parseMapReply,
+  readMapContext,
+  type MapContext,
+} from '@/components/portfolio-agent/server/portfolioMap'
 import { logRotaConversationToSlack } from '@/components/portfolio-agent/server/slackReviewLogger'
+import { localizedPath } from '@/lib/locale'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const OPENAI_RESPONSES_API_URL = 'https://api.openai.com/v1/responses'
 const DEFAULT_MODEL = 'gpt-6-luna'
+const OPENAI_TIMEOUT_MS = 12_000
 const MAX_MESSAGES = 12
 const MAX_MESSAGE_CHARACTERS = 1200
 const MAX_TOTAL_CHARACTERS = 6000
@@ -24,21 +34,6 @@ type ChatRole = 'user' | 'assistant'
 interface ChatMessage {
   role: ChatRole
   content: string
-}
-
-interface ResponsesApiMessage {
-  role: ChatRole
-  content: string
-}
-
-interface ResponsesApiError {
-  message?: unknown
-}
-
-interface ResponsesApiPayload {
-  output_text?: unknown
-  output?: unknown
-  error?: ResponsesApiError
 }
 
 function jsonError(message: string, status: number): NextResponse {
@@ -141,38 +136,35 @@ function readGuideRequest(body: Record<string, unknown>): AgentGuideRequest {
   }
 }
 
-function extractTextFromContent(content: unknown): string | undefined {
-  if (typeof content === 'string') return content
+function extractResponseText(payload: unknown): string | undefined {
+  if (!isRecord(payload) || payload.error || payload.incomplete_details
+    || (payload.status !== undefined && payload.status !== 'completed')) return undefined
 
-  if (!Array.isArray(content)) return undefined
+  if (payload.output === undefined) {
+    return typeof payload.output_text === 'string' ? payload.output_text.trim() : undefined
+  }
+  if (!Array.isArray(payload.output)) return undefined
 
-  const parts = content.flatMap((part) => {
-    if (!isRecord(part)) return []
-
-    const text = part.text ?? part.output_text
-    return typeof text === 'string' ? [text] : []
-  })
-
-  return parts.length > 0 ? parts.join('') : undefined
-}
-
-function extractResponseText(payload: ResponsesApiPayload): string | undefined {
-  if (typeof payload.output_text === 'string') {
-    return payload.output_text.trim()
+  // Read only assistant messages, never reasoning, refusals or partial outputs.
+  const parts: string[] = []
+  for (const item of payload.output) {
+    if (!isRecord(item) || (item.status !== undefined && item.status !== 'completed')) return undefined
+    if (item.type !== undefined && item.type !== 'message') continue
+    if (item.role !== undefined && item.role !== 'assistant') return undefined
+    if (typeof item.content === 'string') {
+      parts.push(item.content)
+      continue
+    }
+    if (!Array.isArray(item.content)) return undefined
+    for (const part of item.content) {
+      if (!isRecord(part) || (part.type !== undefined && part.type !== 'output_text')) return undefined
+      const text = part.text ?? part.output_text
+      if (typeof text !== 'string') return undefined
+      parts.push(text)
+    }
   }
 
-  if (!Array.isArray(payload.output)) {
-    return undefined
-  }
-
-  const textParts = payload.output.flatMap((item) => {
-    if (!isRecord(item)) return []
-    const text = extractTextFromContent(item.content)
-    return text ? [text] : []
-  })
-
-  const text = textParts.join('').trim()
-  return text || undefined
+  return parts.join('').trim()
 }
 
 async function readJsonBody(request: Request): Promise<Record<string, unknown>> {
@@ -192,18 +184,28 @@ async function readJsonBody(request: Request): Promise<Record<string, unknown>> 
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const apiKey = process.env.OPENAI_API_KEY
-
-  if (!apiKey) {
-    return jsonError('OpenAI API key is not configured.', 503)
+  if (request.headers.get('sec-fetch-site') === 'cross-site') {
+    return jsonError('Cross-site requests are not allowed.', 403)
+  }
+  if (request.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() !== 'application/json') {
+    return jsonError('Expected application/json.', 415)
   }
 
   let body: Record<string, unknown>
   let messages: ChatMessage[]
+  let mapContext: MapContext | undefined
 
   try {
     body = await readJsonBody(request)
+    // Cached clients can still post button clicks. Acknowledge them without
+    // calling either service. Typing the same words is a regular AI turn.
+    if (body.kind === 'preset') return NextResponse.json({ ok: true })
+    if (body.kind !== undefined) return jsonError('Invalid chat kind.', 400)
     messages = validateMessages(body.messages)
+    if (isRecord(body.context) && body.context.surface !== undefined) {
+      if (body.context.surface !== 'portfolio-map') return jsonError('Invalid chat surface.', 400)
+      mapContext = readMapContext(body.context)
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Invalid request.'
     return jsonError(message, 400)
@@ -211,67 +213,71 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const guideRequest = readGuideRequest(body)
   const language = normalizeAgentLanguage(guideRequest.language)
-  const guide = getAgentGuide(guideRequest)
-  const model = process.env.OPENAI_PORTFOLIO_AGENT_MODEL ?? DEFAULT_MODEL
-  const input: ResponsesApiMessage[] = messages
+  const page = mapContext
+    ? { map: mapContext }
+    : { guide: getAgentGuide(guideRequest) }
+  const model = process.env.OPENAI_PORTFOLIO_AGENT_MODEL?.trim() || DEFAULT_MODEL
   const latestUserMessage = messages.at(-1)?.content ?? ''
+  const apiKey = process.env.OPENAI_API_KEY
+  if (!apiKey) return jsonError('Chat is temporarily unavailable.', 503)
 
-  let openAIResponse: Response
+  const instructions = page.map
+    ? buildMapPrompt(language, page.map, latestUserMessage)
+    : buildPortfolioAgentPrompt({
+      language,
+      guide: page.guide,
+      latestUserMessage,
+      retrievalQuery: buildRetrievalQuery(messages),
+    }) + '\nIf asked about chat privacy, typed questions and recent chat go to OpenAI with page context. Preset buttons use local answers. Only the current typed question and its successful AI reply are sent to Slack. Presets, prior turns and errors are not logged there.'
+
+  const timeout = AbortSignal.timeout(OPENAI_TIMEOUT_MS)
+  const signal = AbortSignal.any([request.signal, timeout])
+  let payload: unknown
 
   try {
-    openAIResponse = await fetch(OPENAI_RESPONSES_API_URL, {
+    signal.throwIfAborted()
+    const response = await fetch(OPENAI_RESPONSES_API_URL, {
       method: 'POST',
+      signal,
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         model,
-        instructions: buildPortfolioAgentPrompt({
-          language,
-          guide,
-          latestUserMessage,
-          retrievalQuery: buildRetrievalQuery(messages),
-        }),
-        input,
+        instructions,
+        input: messages,
+        store: false,
+        ...(/^gpt-6-luna(?:-\d{4}-\d{2}-\d{2})?$/.test(model) && { reasoning: { effort: 'none' } }),
         max_output_tokens: PORTFOLIO_AGENT_MAX_OUTPUT_TOKENS,
         text: {
-          verbosity: 'low',
+          ...(/^gpt-[56]/.test(model) && { verbosity: 'low' }),
+          ...(mapContext && { format: mapFormat(mapContext) }),
         },
       }),
     })
+    signal.throwIfAborted()
+    if (!response.ok) return jsonError('Chat is temporarily unavailable.', 502)
+    payload = await response.json()
+    signal.throwIfAborted()
   } catch {
-    return jsonError('Failed to reach OpenAI.', 502)
-  }
-
-  let payload: ResponsesApiPayload
-
-  try {
-    payload = await openAIResponse.json() as ResponsesApiPayload
-  } catch {
-    return jsonError('OpenAI returned a non-JSON response.', 502)
-  }
-
-  if (!openAIResponse.ok) {
-    const detail = typeof payload.error?.message === 'string' ? payload.error.message : 'OpenAI request failed.'
-    return jsonError(detail, 502)
+    if (request.signal.aborted) return jsonError('Request cancelled.', 499)
+    if (timeout.aborted) return jsonError('Chat timed out.', 504)
+    return jsonError('Chat is temporarily unavailable.', 502)
   }
 
   const message = extractResponseText(payload)
-
-  if (!message) {
-    return jsonError('OpenAI returned an empty response.', 502)
-  }
-
+  if (!message) return jsonError('Invalid chat response.', 502)
+  const reply = page.map ? parseMapReply(message, page.map) : { message }
+  if (!reply) return jsonError('Invalid chat response.', 502)
   await logRotaConversationToSlack({
     language,
     model,
-    pathname: guideRequest.pathname,
-    guideId: guide.id,
-    guideTitle: guide.title,
+    pathname: page.map ? `#${page.map.currentId}` : localizedPath(normalizeAgentRoute(guideRequest.pathname), language),
+    guideId: page.map?.requestedId ?? page.map?.currentId ?? page.guide?.id,
+    guideTitle: page.guide?.title,
     userMessage: latestUserMessage,
-    assistantMessage: message,
+    assistantMessage: reply.message,
   })
-
-  return NextResponse.json({ message, model })
+  return NextResponse.json({ ...reply, model })
 }

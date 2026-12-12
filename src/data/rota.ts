@@ -56,7 +56,7 @@ export const rotaProfile = {
     ja: '南田桂吾のオリジナルキャラクター',
   },
   lead: {
-    en: 'The name comes from the Latin rotare, “to rotate.” Life never had it. Humans made the intelligent wheel, and it is expected as their finest artificial technology.',
+    en: 'ROTA takes its name from the Latin rotare, “to turn.” Keigo imagines ROTA as a wheel with a mind of its own, a human invention unlike anything found in living creatures.',
     ja: '名前はラテン語の rotare、「回るもの」から。生命にはない、人類が生み出した知能車輪という最高の人工技術として期待されている。',
   },
   story: {
@@ -64,8 +64,8 @@ export const rotaProfile = {
     ja: '計算機の魔法を使う。回るもの、問い、うまく通ったルートが好き。作ったのは桂吾。',
   },
   askHint: {
-    en: 'Tap the small ROTA in the corner anytime.',
-    ja: '右下の小さな ROTA に、いつでも話しかけてみて。',
+    en: 'Tap the little ROTA on the screen to start a conversation.',
+    ja: '画面の小さなROTAに、いつでも話しかけてみて。',
   },
   traits: [
     {

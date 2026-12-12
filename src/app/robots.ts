@@ -10,16 +10,12 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/', '/_next/', '/private/'],
       },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
+      ...['Googlebot', 'Bingbot'].map((userAgent) => ({
+        userAgent,
+        // Let search engines render the public assets without allowing all of /_next/.
+        allow: ['/', '/_next/static/', '/_next/image'],
         disallow: ['/api/', '/_next/', '/private/'],
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-        disallow: ['/api/', '/_next/', '/private/'],
-      },
+      })),
       ...[
         'GPTBot',
         'ChatGPT-User',

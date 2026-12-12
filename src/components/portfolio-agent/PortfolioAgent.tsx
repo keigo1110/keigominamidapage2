@@ -12,6 +12,7 @@ import { useTranslation } from '../../contexts/TranslationContext'
 import { localeFromPathname, localizedPath, pathnameWithoutLocale } from '@/lib/locale'
 import type { Language } from '../../translations'
 import {
+  getAgentGuide,
   getAllAgentGuides,
   type AgentGuide,
   type AgentAnimation,
@@ -26,6 +27,7 @@ import type { AgentCoordinates } from './useAgentPosition'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 import { ROTA_CHARACTER_IMAGE, rotaProfile } from '../../data/rota'
 import { chatPresets, localizePresetText } from './content/chatPresets'
+import { AGENT_SECTION_IDS } from './content/types'
 
 function BreathMark({ className }: { className?: string }) {
   return (
@@ -53,6 +55,7 @@ interface LocalizedLabels {
   greeting: string
   suggestedQuestions: string
   idleHint: string
+  resume: string
   chatError: string
   dataUseNotice: string
 }
@@ -71,8 +74,9 @@ const localizedLabels = {
     greeting: "Hey. I'm ROTA. Ask about Keigo, this site, the research — whatever you're curious about.",
     suggestedQuestions: 'Suggested questions',
     idleHint: 'Tap me for a guide',
+    resume: 'Continue chat',
     chatError: 'ROTA could not answer right now. Please try again later.',
-    dataUseNotice: 'Chats may be used to improve ROTA.',
+    dataUseNotice: 'When you type a question, we share recent chat with OpenAI. We log only your typed question and the AI reply in Slack.',
   },
   ja: {
     guideName: 'ROTA',
@@ -87,13 +91,23 @@ const localizedLabels = {
     greeting: 'はじめまして。ROTAだよ。桂吾のことでも、このサイトのことでも、気になったところから聞いてみて。',
     suggestedQuestions: 'よくある質問',
     idleHint: 'タップで案内するよ',
+    resume: '続きを聞く',
     chatError: '今は ROTA がうまく返答できませんでした。少し後でもう一度試してください。',
-    dataUseNotice: '会話は ROTA の改善に使用します。',
+    dataUseNotice: '質問を入力して送信すると、直近の会話をOpenAIに送ります。Slackに記録するのは、入力した質問とAIの回答だけです。',
   },
 } as const satisfies Record<Language, LocalizedLabels>
 
 function buildHref(route: AgentKnownRoute, hash?: AgentSectionId): string {
   return hash ? `${route}#${hash}` : route
+}
+
+// A hash can outlive the section it pointed to after the reader scrolls.
+function visibleSectionId(): AgentSectionId | undefined {
+  const readingLine = window.innerHeight * 0.35
+  return AGENT_SECTION_IDS.find((id) => {
+    const bounds = document.getElementById(id)?.getBoundingClientRect()
+    return bounds && bounds.top <= readingLine && bounds.bottom > readingLine
+  })
 }
 
 type AgentChatRole = 'user' | 'assistant'
@@ -351,6 +365,7 @@ export function PortfolioAgent() {
   const dragClickGuardTimerRef = useRef<number | null>(null)
   const introTimerRef = useRef<number | null>(null)
   const presetTimerRef = useRef<number | null>(null)
+  const requestRef = useRef<AbortController | null>(null)
   const greetingTextRef = useRef(localizedLabels[language].greeting)
   const dragSessionRef = useRef<{
     pointerId: number
@@ -358,7 +373,8 @@ export function PortfolioAgent() {
     startY: number
   } | null>(null)
   const didDragRef = useRef(false)
-  const { guide } = useAgentGuide({ language, pathname })
+  const [currentSectionId, setCurrentSectionId] = useState<AgentSectionId>()
+  const { guide } = useAgentGuide({ language, pathname, currentSectionId })
   const allGuides = useMemo(() => getAllAgentGuides(language), [language])
   const [isOpen, setIsOpen] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
@@ -366,6 +382,7 @@ export function PortfolioAgent() {
   const [dragFacing, setDragFacing] = useState<SpriteDirection | null>(null)
   const [characterReactionAnimation, setCharacterReactionAnimation] = useState<SpriteAnimationName | null>(null)
   const [isIdleHintVisible, setIsIdleHintVisible] = useState(false)
+  const [showResume, setShowResume] = useState(false)
   const [recommendedGuideId, setRecommendedGuideId] = useState<string | null>(null)
   const [chatMessages, setChatMessages] = useState<AgentChatMessage[]>([])
   const [chatInput, setChatInput] = useState('')
@@ -456,10 +473,6 @@ export function PortfolioAgent() {
       if (introTimerRef.current !== null) {
         window.clearTimeout(introTimerRef.current)
       }
-
-      if (presetTimerRef.current !== null) {
-        window.clearTimeout(presetTimerRef.current)
-      }
     }
   }, [])
 
@@ -486,12 +499,29 @@ export function PortfolioAgent() {
     showPageGuide,
   ])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setRecommendedGuideId(null)
+    setIsChatSending(false)
+    setIsOpen(false)
+
+    return () => {
+      requestRef.current?.abort()
+      requestRef.current = null
+      if (presetTimerRef.current !== null) {
+        window.clearTimeout(presetTimerRef.current)
+        presetTimerRef.current = null
+      }
+    }
   }, [language, pathname])
 
   useEffect(() => {
-    if (isOpen || isDragging || isChatSending) {
+    if (!showResume) return
+    const timer = window.setTimeout(() => setShowResume(false), IDLE_HINT_VISIBLE_MS)
+    return () => window.clearTimeout(timer)
+  }, [showResume, pathname])
+
+  useEffect(() => {
+    if (isOpen || isDragging || isChatSending || hasUserMessage) {
       setIsIdleHintVisible(false)
       return
     }
@@ -525,7 +555,7 @@ export function PortfolioAgent() {
         window.clearTimeout(hideTimerId)
       }
     }
-  }, [isChatSending, isDragging, isOpen, pathname, prefersReducedMotion])
+  }, [hasUserMessage, isChatSending, isDragging, isOpen, pathname, prefersReducedMotion])
 
   const createChatMessageId = useCallback(() => {
     chatMessageIdRef.current += 1
@@ -630,7 +660,7 @@ export function PortfolioAgent() {
   const sendChatMessage = useCallback(async (rawContent: string) => {
     const content = rawContent.trim()
 
-    if (!content || isChatSending) return
+    if (!content || isChatSending || requestRef.current || presetTimerRef.current !== null) return
 
     stickToLatestRef.current = true
 
@@ -646,7 +676,12 @@ export function PortfolioAgent() {
       content,
     }
     const requestMessages = createChatRequestMessages(chatMessages, content)
+    const sectionId = visibleSectionId()
+    const currentGuide = getAgentGuide({ language, pathname, currentSectionId: sectionId })
+    const request = new AbortController()
+    requestRef.current = request
 
+    setRecommendedGuideId(null)
     setChatMessages((currentMessages) => [...currentMessages, userMessage])
     setChatInput('')
     setIsOpen(true)
@@ -655,22 +690,25 @@ export function PortfolioAgent() {
     try {
       const response = await fetch('/api/portfolio-agent/chat', {
         method: 'POST',
+        signal: request.signal,
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           language,
           pathname,
+          currentSectionId: sectionId,
           currentGuide: {
-            id: activeGuide.id,
-            title: activeGuide.title,
-            message: activeGuide.message,
-            contextTags: activeGuide.contextTags,
+            id: currentGuide.id,
+            title: currentGuide.title,
+            message: currentGuide.message,
+            contextTags: currentGuide.contextTags,
           },
           messages: requestMessages,
         }),
       })
       const responseBody = await response.json().catch(() => null) as AgentChatApiResponse | null
+      if (request.signal.aborted) return
       const assistantMessage = responseBody?.message?.trim()
 
       if (!response.ok || !assistantMessage) {
@@ -689,11 +727,12 @@ export function PortfolioAgent() {
         allGuides,
         content,
         assistantMessage,
-        guide.id,
+        currentGuide.id,
       )
       setRecommendedGuideId(nextRecommendedGuide?.id ?? null)
       triggerChatResponseAnimation()
     } catch {
+      if (request.signal.aborted) return
       setChatMessages((currentMessages) => [
         ...currentMessages,
         {
@@ -704,17 +743,15 @@ export function PortfolioAgent() {
         },
       ])
     } finally {
-      setIsChatSending(false)
+      if (requestRef.current === request) {
+        requestRef.current = null
+        setIsChatSending(false)
+      }
     }
   }, [
-    activeGuide.contextTags,
-    activeGuide.id,
-    activeGuide.message,
-    activeGuide.title,
     allGuides,
     chatMessages,
     createChatMessageId,
-    guide.id,
     isChatSending,
     labels.chatError,
     language,
@@ -724,7 +761,7 @@ export function PortfolioAgent() {
 
   const playPreset = useCallback((presetId: string) => {
     const preset = chatPresets.find((candidate) => candidate.id === presetId)
-    if (!preset || isChatSending) return
+    if (!preset || isChatSending || requestRef.current || presetTimerRef.current !== null) return
 
     stickToLatestRef.current = true
 
@@ -733,11 +770,6 @@ export function PortfolioAgent() {
       introTimerRef.current = null
     }
     setIsIntroThinking(false)
-
-    if (presetTimerRef.current !== null) {
-      window.clearTimeout(presetTimerRef.current)
-      presetTimerRef.current = null
-    }
 
     const question = localizePresetText(preset.question, language)
     const answer = localizePresetText(preset.answer, language)
@@ -748,6 +780,7 @@ export function PortfolioAgent() {
       kind: 'preset',
     }
 
+    setRecommendedGuideId(null)
     setChatMessages((currentMessages) => [...currentMessages, userMessage])
     setChatInput('')
     setIsOpen(true)
@@ -786,6 +819,7 @@ export function PortfolioAgent() {
     const targetHref = localizedPath(buildHref(route, hash), localeFromPathname(pathname))
 
     if (pathnameWithoutLocale(pathname) === route && hash) {
+      if (window.location.hash !== `#${hash}`) router.push(targetHref, { scroll: false })
       document.getElementById(hash)?.scrollIntoView({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
         block: 'start',
@@ -803,6 +837,8 @@ export function PortfolioAgent() {
     }
 
     setIsIdleHintVisible(false)
+    setShowResume(false)
+    setCurrentSectionId(visibleSectionId())
     stickToLatestRef.current = true
     setIsOpen(true)
     if (chatMessages.length > 0) {
@@ -895,6 +931,8 @@ export function PortfolioAgent() {
   const handleNavigateToTarget = useCallback(() => {
     navigateTo(activeGuide.targetRoute, activeGuide.targetHash)
     setIsOpen(false)
+    setRecommendedGuideId(null)
+    setShowResume(true)
     reactToInteraction()
   }, [activeGuide.targetHash, activeGuide.targetRoute, navigateTo, reactToInteraction])
 
@@ -938,6 +976,7 @@ export function PortfolioAgent() {
             prefetch
             onClick={() => {
               setIsOpen(false)
+              setShowResume(hasUserMessage)
             }}
             className={`ml-0.5 inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[11px] font-medium tracking-normal transition-colors ${
               isDark
@@ -1096,6 +1135,11 @@ export function PortfolioAgent() {
             id={`${panelId}-chat-input`}
             type="text"
             value={chatInput}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) {
+                event.preventDefault()
+              }
+            }}
             onChange={(event) => {
               setChatInput(event.target.value.slice(0, CHAT_INPUT_MAX_LENGTH))
             }}
@@ -1162,6 +1206,21 @@ export function PortfolioAgent() {
         transition={isDragging ? { duration: 0 } : travelTransition}
       >
         <AnimatePresence initial={false}>
+          {!isOpen && !isDragging && showResume && (
+            <motion.button
+              key="resume-chat"
+              type="button"
+              onClick={handleCharacterClick}
+              aria-controls={panelId}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={panelTransition}
+              className={`pointer-events-auto absolute bottom-full w-max rounded-full border px-3 py-2 text-xs font-semibold tracking-normal backdrop-blur-xl ${displayedPosition.x < 96 ? 'left-0' : 'right-0'} ${panelClassName}`}
+            >
+              {labels.resume}
+            </motion.button>
+          )}
           {!isOpen && !isDragging && isIdleHintVisible && (
             <motion.div
               key="portfolio-agent-idle-hint"

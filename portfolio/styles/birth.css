@@ -1,0 +1,22 @@
+.sky > .birth-dust {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  user-select:none;
+  z-index:100;
+  mix-blend-mode:screen;
+}
+
+/* The full-size rim only catches light once its surface has expanded. */
+@media (prefers-reduced-motion:no-preference) {
+  .sky:has(> .birth-dust) .orb::before,
+  .sky:has(> .birth-dust) .orb::after {
+    animation:birth-rim 890ms ease-in both;
+  }
+  @keyframes birth-rim {
+    0%, 74% { opacity:0 }
+    to { opacity:1 }
+  }
+}

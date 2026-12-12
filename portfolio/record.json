@@ -1,0 +1,342 @@
+{
+  "Publications": [
+    {
+      "date": "2026.11",
+      "title": "Can People Distinguish Human and AI Agency in Humanoid Teleoperation? A Preliminary Study of Agency Perception.",
+      "sub": "Xiang Li, Koya Dendo, Keigo Minamida, Yuto Nakamura, Per Ola Kristensson, Jun Rekimoto\nUIST Adjunct '26, Detroit, MI, USA",
+      "url": "https://doi.org/10.1145/3830397.3841874",
+      "links": [
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2609.06434"
+        }
+      ]
+    },
+    {
+      "date": "2026.11",
+      "title": "Warping the Workspace: Expanding Visual Access with Adjustable Reach Mapping for Humanoid Teleoperation.",
+      "sub": "Keigo Minamida, Koya Dendo, Yuto Nakamura, Jun Rekimoto\nUIST Adjunct '26, Detroit, MI, USA",
+      "url": "https://doi.org/10.1145/3830397.3841893",
+      "links": [
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2610.28712"
+        }
+      ]
+    },
+    {
+      "date": "2026.07",
+      "title": "SCOPE-GS：Gaussian Splattingによる動的環境の視点考慮型オンライン空間構築・更新システム",
+      "sub": "尾崎大耀, 南田桂吾, 中本啓子, 市川翼, 暦本純一\n空間メディアコンファレンス2026, 東京",
+      "url": "https://www.ite.or.jp/ken/paper/20260730vAPu/",
+      "links": []
+    },
+    {
+      "date": "2026.03",
+      "title": "Augmented Leap: Human Jump Augmentation through Wearable Apparent Reduced Gravity.",
+      "sub": "Yuto Nakamura, Keigo Minamida, Masanobu Kanazawa, Koya Dendo, Jun Rekimoto\nAugmented Humans 2026, Okinawa, Japan",
+      "url": "https://doi.org/10.1145/3795011.3795034",
+      "links": []
+    },
+    {
+      "date": "2024.12",
+      "title": "Incremental Gaussian Splatting: Gradual 3D Reconstruction from a Monocular Camera Following Physical World Changes.",
+      "sub": "Keigo Minamida, Jun Rekimoto\nSIGGRAPH Asia 2024 Posters, Tokyo, Japan",
+      "url": "https://doi.org/10.1145/3681756.3697913",
+      "links": []
+    },
+    {
+      "date": "2023.12",
+      "title": "作業環境を評価するためのヒトとロボットの協働作業空間におけるロボットの個体特定と物体認識の統合システム",
+      "sub": "南田桂吾 / Keigo Minamida, 大坪義一 / Yoshikazu Ohtsubo\n第24回計測自動制御学会システムインテグレーション部門講演会, 新潟",
+      "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402256126174476",
+      "links": []
+    },
+    {
+      "date": "2023.06",
+      "title": "世界モデルにおける未知の環境への転移",
+      "sub": "藤崎勇哉, 南田桂吾 / Keigo Minamida, 土方祥平 / Syohei Hijikata, 澤野千賀, 熊谷亘 / Wataru Kumagai, 松尾豊 / Yutaka Matsuo\n2023年度人工知能学会全国大会（第37回）, 福岡",
+      "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2023/0/JSAI2023_1G5OS21b04/_article/-char/ja/",
+      "links": []
+    }
+  ],
+  "Awards": [
+    {
+      "date": "2024.12",
+      "title": "大賞・ほしいね賞 — 4ZIGEN",
+      "sub": "GUGEN2024",
+      "url": "",
+      "links": [
+        {
+          "name": "大賞・ほしいね賞",
+          "url": "https://gugen.jp/result/2024.html"
+        },
+        {
+          "name": "4ZIGEN",
+          "url": "https://4zigenhp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "date": "2024.03",
+      "title": "ベストプレゼンテーション賞",
+      "sub": "近畿大学 理工学部 機械工学科 卒業研究発表会",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2024.03",
+      "title": "校友会長賞",
+      "sub": "近畿大学 校友会",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2022.11",
+      "title": "律相院賞・析匠賞",
+      "sub": "イシス編集学校 15季[離]",
+      "url": "",
+      "links": [
+        {
+          "name": "律相院賞",
+          "url": "https://edist.ne.jp/just/80kanmon-15ri-tokubetsusho/"
+        },
+        {
+          "name": "析匠賞",
+          "url": "https://edist.ne.jp/just/80kanmon-15ri-tokubetsusho/"
+        }
+      ]
+    }
+  ],
+  "Education": [
+    {
+      "date": "2026.04 -",
+      "title": "東京大学大学院",
+      "sub": "学際情報学府 総合分析情報学コース\n石黒研究室（指導教員: 石黒祥生 准教授）",
+      "url": "",
+      "links": [
+        {
+          "name": "JST次世代研究者挑戦的研究プログラム（SPRING）東京大学「グリーントランスフォーメーション（GX）を先導する高度人材育成（SPRING GX）」プロジェクト生",
+          "url": "https://www.cis-trans.jp/spring_gx/"
+        }
+      ]
+    },
+    {
+      "date": "2024.04 - 2026.03",
+      "title": "東京大学大学院",
+      "sub": "学際情報学府 総合分析情報学コース\n革命的ロマン的研究室（ヒューマンオーグメンテーション研究室）（指導教員: 暦本純一 教授）",
+      "url": "",
+      "links": [
+        {
+          "name": "WINGS CFS（未来社会協創 国際卓越大学院）採択",
+          "url": "https://cfs.t.u-tokyo.ac.jp/"
+        }
+      ]
+    },
+    {
+      "date": "2020.04 - 2024.03",
+      "title": "近畿大学",
+      "sub": "理工学部 機械工学科 知能機械システムコース\nメカトロニクス研究室（指導教員: 大坪義一 准教授）",
+      "url": "",
+      "links": []
+    }
+  ],
+  "Experience": [
+    {
+      "date": "2001年11月10日",
+      "title": "生誕",
+      "sub": "大阪で生まれる",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2026年6月〜 · 進行中",
+      "title": "Sony CSL",
+      "sub": "リサーチアシスタント",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2024年5月〜 · 進行中",
+      "title": "4ZIGEN",
+      "sub": "アイデアを実装する",
+      "url": "",
+      "links": [
+        {
+          "name": "4ZIGEN公式サイト",
+          "url": "https://4zigenhp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "date": "2023年10月〜 · 進行中",
+      "title": "wakabar株式会社",
+      "sub": "エンジニア",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2024年4月〜2024年11月",
+      "title": "東京大学制作展 2024",
+      "sub": "プロデューサー",
+      "url": "",
+      "links": [
+        {
+          "name": "付いて離れて",
+          "url": "https://www.iiiexhibition.com/"
+        },
+        {
+          "name": "なにいう展",
+          "url": "https://iii-exhibition-2024-web.vercel.app/"
+        }
+      ]
+    },
+    {
+      "date": "2021年4月〜2024年3月",
+      "title": "近畿大学ロボット研究会",
+      "sub": "会長",
+      "url": "",
+      "links": []
+    },
+    {
+      "date": "2026年2月〜 · 進行中",
+      "title": "図版編集部",
+      "sub": "図版構成",
+      "url": "",
+      "links": [
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑱ 『少年の憂鬱』で連想記憶を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda18/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑰ 『宇宙と素粒子』でエントロピーと情報を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda17/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑯『ことば漬』で文字の魔力を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda16/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑮『宇宙と素粒子』で天上と地上をつなぐ法則を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda15/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑭『源氏と漱石』＋『面影日本』で繋がりを謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda14/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑬『情報生命』で進化の論理を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda13/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑪『情報生命』で情報の糸を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda11/"
+        },
+        {
+          "name": "津田一郎の『千夜千冊エディション』を謎る⑩『情報生命』で創発を謎る",
+          "url": "https://edist.ne.jp/mast/ichiro_tsuda10/"
+        }
+      ]
+    },
+    {
+      "date": "2025年5月〜 · 進行中",
+      "title": "センセン隊",
+      "sub": "図版構成・編集",
+      "url": "",
+      "links": [
+        {
+          "name": "千夜千冊",
+          "url": "https://1000ya.isis.ne.jp/"
+        }
+      ]
+    },
+    {
+      "date": "2026年5月〜2026年9月",
+      "title": "イシス編集学校 57[守]",
+      "sub": "師範代",
+      "url": "",
+      "links": [
+        {
+          "name": "教室名：東西ハラオチ教室",
+          "url": "https://edist.ne.jp/just/kankaishiki_90kanmon/"
+        },
+        {
+          "name": "先達文庫『普遍の鍵　ルルスからライプニッツにいたる記憶術と結合論理学』　パオロ・ロッシ／ちくま学芸文庫",
+          "url": "https://edist.ne.jp/list/92kanmon_57shu_sendatsubunko/"
+        },
+        {
+          "name": "師範代メッセージ",
+          "url": "https://edist.ne.jp/zest/92kanmon-57shu-shihandai-message/"
+        }
+      ]
+    },
+    {
+      "date": "2024年4月〜2024年8月",
+      "title": "センセン隊",
+      "sub": "図版構成",
+      "url": "",
+      "links": [
+        {
+          "name": "1850夜 三浦國雄『中国人のトポス』",
+          "url": "https://1000ya.isis.ne.jp/1850.html"
+        },
+        {
+          "name": "1849夜 ロビン・ダンバー『ことばの起源』",
+          "url": "https://1000ya.isis.ne.jp/1849.html"
+        },
+        {
+          "name": "1848夜 佐々木宏幹『聖と呪力の人類学』",
+          "url": "https://1000ya.isis.ne.jp/1848.html"
+        },
+        {
+          "name": "1847夜 ライマン・フランク・ボーム『オズの魔法使い』",
+          "url": "https://1000ya.isis.ne.jp/1847.html"
+        },
+        {
+          "name": "1846夜 大貫隆・島薗進・高橋義人・村上陽一郎編『グノーシス 異端と近代』",
+          "url": "https://1000ya.isis.ne.jp/1846.html"
+        }
+      ]
+    },
+    {
+      "date": "2023年10月〜2024年3月",
+      "title": "イシス編集学校 51[破]",
+      "sub": "師範代",
+      "url": "",
+      "links": [
+        {
+          "name": "教室名：類児・創児教室",
+          "url": "https://edist.ne.jp/list/82kanmon_51ha_shusseuo/"
+        },
+        {
+          "name": "先達文庫『スケール（上・下）』（ジョフリー・ウェスト／ハヤカワNF）",
+          "url": "https://edist.ne.jp/list/83kanmon_51ha_book/"
+        },
+        {
+          "name": "P-1グランプリ",
+          "url": "https://edist.ne.jp/just/kanmon83_hyper_p-1/"
+        }
+      ]
+    },
+    {
+      "date": "2023年5月〜2023年9月",
+      "title": "イシス編集学校 51[守]",
+      "sub": "師範代",
+      "url": "",
+      "links": [
+        {
+          "name": "教室名：ルイジ・ソージ教室",
+          "url": "https://edist.ne.jp/list/81kanmon_51shu_names/"
+        },
+        {
+          "name": "先達文庫『金色昔日：現代中国SFアンソロジー』（ケン・リュウ[編]／ハヤカワ文庫）",
+          "url": "https://edist.ne.jp/list/82kanmon_51shu_book/"
+        },
+        {
+          "name": "教室の様子",
+          "url": "https://edist.ne.jp/post/51syu_ruijisoji/"
+        }
+      ]
+    }
+  ]
+}

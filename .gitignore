@@ -17,6 +17,9 @@
 
 # next.js
 /.next/
+/public/portfolio/site.css
+/public/portfolio/site.js
+/public/portfolio/site.en.js
 /out/
 
 # production

@@ -1,0 +1,82 @@
+{
+  "ja": {
+    "statement": "私は、情報技術（IT）によってあらゆる対象が情報化される現代社会において、人間が本来的に持つ「分節化／関係化／構造化／表象化」といった編集行為を、メディアやツールのレベルで支援し、意味生成の自由度を拡張することを探求している。高度に情報化された現代社会では、あらゆるものがデータとして捉えられ、デジタルツインとして仮想空間内に再構築される未来が目前に迫っている。そして、このデジタルによる情報化の潮流は確実にひとつの到達点へ向かっている。しかし、情報化されたデータに価値を見出すには、人間による編集的介入―情報の再解釈と再構成―が不可欠である。私のライフテーマは、単なる情報の収集・生成を超え、人間が自由かつ柔軟に情報を再編集できる「ソフトウェアとしての編集化」にある。HCI（ヒューマン・コンピュータ・インタラクション）の視座から、人間が自在に情報を再編集できる技術的手法とインターフェースデザインを開発し、高速かつ大量の情報環境において「読み、書き、AI」という新たな実学を提唱する。これにより人類が歴史的に蓄積してきた情報編集の営みを「情報文化技術」として現代に接続する。",
+    "statement2": "AIは人類史上初めて、言語と意味を生成できる「外部自動編集器官」として出現した。しかし、その「自動編集」という特性は、人間から情報編集という営為を奪い、あらゆる可能性を「均質で固定化された解」へと収斂させるリスクを孕んでいる。\n\n読み ー 情報の海を分節し特異点を生む技法\n - 「行間」「沈黙」「矛盾」を読む\n - データの背後に潜む「知覚」「文脈」「歴史」を読み解く\n - 世界を「別様に」捉える批判的リテラシーを育む\n\n書き ー 意味を再構築し、新たな世界像を結像する技法\n - 「躊躇」「逸脱」「飛躍」を表現する\n - プロンプトという新たな文体を駆使して問いを駆動する\n - 編集過程そのものを外在化し、共有可能な記述とする\n\n AI ー 外部の自動編集力と役割分担併走する技法\n - 大量に、高速に、いっぺんに情報を扱う\n - 中心的な既存シナリオを即時に把握・網羅する\n - 非構造化データからの洞察を迅速に摘出する\n\n「読み・書き・AI」は、技術的エリートに限らず、すべての人が情報社会の編集的主体となれる民主的な技法である。デジタルツインが現実を再現し、AIが人間の思考を補完・代行する時代だからこそ、人間は「編集者」として世界に別様な意味を与え続ける必要がある。それは効率化や最適化の追求ではなく、むしろ「別様の可能性」を開き続ける営みである。\n情報化が進む未来において、私たちが直面するのは、情報化され続けるデータの海に呑み込まれることか、それとも編集を通じて新たな意味を創造し続けることか。私たちは今まさにその分岐点に立っている。「読み・書き・AI」という実学を通じて、情報社会における人類の編集的可能な未来を積極的に切り拓いていかなければならない。",
+    "statement3": "【工事中】ハードの情報化（情報技術）とソフトの編集化（文化技術）",
+    "statementTab1": "ライフワーク",
+    "statementTab2": "読み、書き、AI",
+    "statementTab3": "情報文化技術",
+    "interest1": "Human–AI Integration",
+    "interest2": "Augmented Humans",
+    "interest3": "Computer Vision",
+    "interest4": "Ars Combinatoria"
+  },
+  "en": {
+    "statement": "I explore the expansion of human freedom in meaning-generation by supporting the inherent human editorial acts of \"segmentation, relationalization, structuralization, and representation\" at the level of media and tools in contemporary society where information technology (IT) digitizes all subjects. In our highly informatized society, a future is imminent where everything is captured as data and reconstructed as digital twins in virtual space. This digitalization trend is certainly heading toward a definitive endpoint. However, to derive value from informatized data, human editorial intervention—reinterpretation and reconstitution of information—is indispensable. My life theme lies in \"editing as software\" that goes beyond mere information collection and generation, enabling humans to freely and flexibly re-edit information. From an HCI (Human-Computer Interaction) perspective, I develop technical methods and interface designs that allow humans to freely re-edit information, proposing a new practical learning approach of \"reading, writing, AI\" in high-speed, high-volume information environments. This is an attempt to connect the information editing practices that humanity has historically accumulated to the present as \"information cultural technology.\"",
+    "statement2": "AI has emerged for the first time in human history as an \"external automatic editing organ\" capable of generating language and meaning. However, this characteristic of \"automatic editing\" carries the risk of depriving humans of the practice of information editing and converging all possibilities into \"homogeneous and fixed solutions.\"\n\nReading — Techniques for segmenting the sea of information and creating singular points\n - Reading \"between the lines,\" \"silence,\" and \"contradictions\"\n - Deciphering \"perception,\" \"context,\" and \"history\" lurking behind data\n - Cultivating critical literacy to perceive the world \"differently\"\n\nWriting — Techniques for reconstructing meaning and forming new worldviews\n - Expressing \"hesitation,\" \"deviation,\" and \"leaps\"\n - Utilizing prompts as a new literary form to drive inquiry\n - Externalizing the editing process itself into shareable descriptions\n\nAI — Techniques for role-sharing and parallel operation with external automatic editing power\n - Handling information in large volumes, at high speed, and all at once\n - Instantly grasping and comprehensively covering central existing scenarios\n - Rapidly extracting insights from unstructured data\n\n\"Reading, writing, AI\" is a democratic technique that allows not only technical elites but all people to become editorial subjects in the information society. Precisely because we live in an era where digital twins reproduce reality and AI supplements and substitutes human thinking, humans must continue to give \"different meanings\" to the world as \"editors.\" This is not the pursuit of efficiency or optimization, but rather the practice of continuously opening up \"alternative possibilities.\"\nIn the future where informatization progresses, what we face is whether to be swallowed by the sea of continuously informatized data or to continue creating new meanings through editing. We are standing at this very crossroads. Through the practical learning of \"reading, writing, AI,\" we must actively carve out humanity's editorially possible future in the information society.",
+    "statement3": "[Under Construction] Hardware Informatization (Information Technology) and Software Editorialization (Cultural Technology)",
+    "statementTab1": "Life Theme",
+    "statementTab2": "Reading, Writing, AI",
+    "statementTab3": "Information Cultural Technology",
+    "interest1": "Human–AI Integration",
+    "interest2": "Augmented Humans",
+    "interest3": "Computer Vision",
+    "interest4": "Ars Combinatoria"
+  },
+  "socials": [
+    {
+      "title": "X",
+      "url": "https://twitter.com/keigominamida",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 512 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z\"></path></svg>",
+      "color": "#1DA1F2"
+    },
+    {
+      "title": "Instagram",
+      "url": "https://www.instagram.com/namida1110/",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z\"></path></svg>",
+      "color": "#E4405F"
+    },
+    {
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/keigominamida/",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z\"></path></svg>",
+      "color": "#0A66C2"
+    },
+    {
+      "title": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=100053066043602",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 320 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z\"></path></svg>",
+      "color": "#1877F2"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/keigo1110",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 496 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z\"></path></svg>",
+      "color": "#8b949e"
+    },
+    {
+      "title": "Qiita",
+      "url": "https://qiita.com/keigo1110",
+      "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" role=\"img\" viewBox=\"0 0 24 24\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3.57 8.343a3.653 3.653 0 0 0-1.376.269 3.585 3.585 0 0 0-1.14.738 3.503 3.503 0 0 0-.773 1.102A3.297 3.297 0 0 0 0 11.814a3.28 3.28 0 0 0 .281 1.357 3.535 3.535 0 0 0 .775 1.107A3.636 3.636 0 0 0 3.6 15.29a3.731 3.731 0 0 0 .987-.13 3.657 3.657 0 0 0 .888-.374l.687.698a.579.579 0 0 0 .824 0 .58.58 0 0 0 0-.817l-.624-.624a3.533 3.533 0 0 0 .613-1.022 3.282 3.282 0 0 0 .226-1.208 3.297 3.297 0 0 0-.282-1.362 3.488 3.488 0 0 0-.775-1.102A3.614 3.614 0 0 0 5 8.612a3.657 3.657 0 0 0-1.398-.27 3.653 3.653 0 0 0-.031 0zm11.306.185v1.484h-.765v1.063h.765v2.142c0 .419.053.761.159 1.028a1.56 1.56 0 0 0 .433.63 1.511 1.511 0 0 0 .643.317 2.676 2.676 0 0 0 .694.086h.853v-1.013h-.736a1.25 1.25 0 0 1-.352-.048.713.713 0 0 1-.291-.169.81.81 0 0 1-.2-.324 1.575 1.575 0 0 1-.074-.519v-2.13h1.666v-1.063h-1.66V8.528zM9.4 8.856a.69.69 0 0 0-.69.691.69.69 0 0 0 .69.69.69.69 0 0 0 .691-.69.69.69 0 0 0-.69-.691zm2.771 0a.69.69 0 0 0-.69.691.69.69 0 0 0 .69.69.69.69 0 0 0 .691-.69.69.69 0 0 0-.69-.691zm-8.6.538a2.324 2.324 0 0 1 .03 0 2.35 2.35 0 0 1 .93.187 2.346 2.346 0 0 1 1.264 1.28 2.463 2.463 0 0 1 .186.957 2.444 2.444 0 0 1-.186.957 2.384 2.384 0 0 1-.506.767 2.363 2.363 0 0 1-1.688.698 2.324 2.324 0 0 1-.93-.186 2.376 2.376 0 0 1-.755-.512 2.427 2.427 0 0 1-.699-1.723 2.44 2.44 0 0 1 .699-1.727 2.384 2.384 0 0 1 .756-.511 2.324 2.324 0 0 1 .898-.187zm17.648.773a2.69 2.69 0 0 0-1.02.201 2.49 2.49 0 0 0-.815.552 2.432 2.432 0 0 0-.525.814 2.678 2.678 0 0 0-.186.998 2.644 2.644 0 0 0 .186.997 2.485 2.485 0 0 0 .525.814 2.436 2.436 0 0 0 .815.546 2.697 2.697 0 0 0 1.059.2 2.42 2.42 0 0 0 .518-.056 2.524 2.524 0 0 0 .46-.146 2.426 2.426 0 0 0 .394-.213 2.394 2.394 0 0 0 .329-.263l.065.53H24v-4.829h-.976l-.068.533a2.498 2.498 0 0 0-.322-.26 2.25 2.25 0 0 0-.394-.217 2.616 2.616 0 0 0-.462-.145 2.404 2.404 0 0 0-.521-.056 2.69 2.69 0 0 0-.038 0zm-12.375.844v4.138h1.113V11.01zm2.77 0v4.138h1.114V11.01zm9.72.145a1.592 1.592 0 0 1 .024 0 1.557 1.557 0 0 1 1.098.445 1.495 1.495 0 0 1 .334.495 1.61 1.61 0 0 1 .121.631 1.632 1.632 0 0 1-.121.64 1.551 1.551 0 0 1-.331.498 1.47 1.47 0 0 1-.49.324 1.642 1.642 0 0 1-1.207 0 1.502 1.502 0 0 1-.493-.324 1.52 1.52 0 0 1-.333-.5 1.64 1.64 0 0 1-.122-.638 1.628 1.628 0 0 1 .12-.637 1.524 1.524 0 0 1 .328-.495 1.474 1.474 0 0 1 .49-.323 1.592 1.592 0 0 1 .581-.116z\"></path></svg>",
+      "color": "#55C500"
+    },
+    {
+      "title": "note",
+      "url": "https://note.com/namida1110",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" width=\"1em\" height=\"1em\"><text x=\"12\" y=\"18\" font-size=\"20\" font-weight=\"800\" font-family=\"&#x27;Helvetica Neue&#x27;, Arial, sans-serif\" text-anchor=\"middle\">n</text></svg>",
+      "color": "#2CB696"
+    },
+    {
+      "title": "ProtoPedia",
+      "url": "https://protopedia.net/prototyper/namida1110",
+      "svg": "<svg viewBox=\"0 0 34 24\" fill=\"currentColor\" width=\"1em\" height=\"1em\"><text x=\"1\" y=\"19\" font-size=\"18\" font-weight=\"800\" font-family=\"&#x27;Helvetica Neue&#x27;, Arial, sans-serif\">P</text><text x=\"13\" y=\"12\" font-size=\"8\" font-weight=\"700\" font-family=\"&#x27;Helvetica Neue&#x27;, Arial, sans-serif\">roto</text><text x=\"13\" y=\"21\" font-size=\"8\" font-weight=\"700\" font-family=\"&#x27;Helvetica Neue&#x27;, Arial, sans-serif\">edia</text></svg>",
+      "color": "#D4C07A"
+    },
+    {
+      "title": "Sora",
+      "url": "https://sora.chatgpt.com/profile/namida1110",
+      "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" width=\"1em\" height=\"1em\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></circle><circle cx=\"12\" cy=\"12\" r=\"4\"></circle></svg>",
+      "color": "#10A37F"
+    }
+  ]
+}

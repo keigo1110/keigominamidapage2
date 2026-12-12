@@ -1,0 +1,26 @@
+.rota-profile{max-width:1120px;margin:0 auto;padding:clamp(38px,6vw,90px) 0;font-size:var(--body)}
+.rota-bio{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:6%;margin-bottom:clamp(65px,8vw,105px)}
+.rota-bio>div>span,.rota-invite{color:var(--gold)}
+.rota-bio h1{font-size:clamp(52px,6vw,96px);letter-spacing:-.045em;line-height:1.14}
+.rota-profile small,.rota-traits p,.rota-line strong+span{color:#b8bcc6}
+.rota-bio p{margin-top:1.1em;line-height:1.75;max-width:47ch}
+.rota-portrait{position:relative;isolation:isolate;width:85%;margin:auto}
+.rota-portrait:before,.rota-portrait:after{content:'';position:absolute;border:1px solid #c9daff48;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(ellipse,#3258a05e,transparent 70%)}
+.rota-portrait:after{transform:rotate(-28deg) scale(1.28,.46);border-color:#ffdf9955;background:none}
+.rota-portrait img{width:100%;height:auto}
+.rota-traits{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding-block:2em;border-block:1px solid #ffffff20}
+.rota-traits h2{font-weight:560;font-size:1.2em;margin-bottom:.4em}
+.rota-invite{text-align:center;margin:2em 0 3em}
+.rota-line{display:flex;align-items:center;gap:2em;font-size:.92em}
+.rota-line strong{display:block;font-size:1.2em;font-weight:550}
+.rota-line .linkline{flex:none;margin-left:auto}
+.rota-stickers{display:flex;flex:none}
+@media(max-width:900px){.rota-line{gap:1em}.rota-stickers img{width:48px}}
+@media(max-width:730px){
+ .rota-bio,.rota-traits,.rota-line{display:flex;flex-direction:column;gap:1.6em}
+ .rota-portrait{width:min(55vw,235px)}
+ .rota-bio{margin-bottom:2em}
+ .rota-line{text-align:center}
+ .rota-line .linkline{margin:auto}
+}
+body:has(main[data-zone="rota"]) .nav-liquid-glass{visibility:hidden}

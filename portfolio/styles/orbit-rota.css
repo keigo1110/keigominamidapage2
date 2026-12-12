@@ -1,0 +1,308 @@
+#rota {
+  --rt-gap:max(18px,env(safe-area-inset-right));
+  --rt-bottom:max(18px,env(safe-area-inset-bottom));
+  --rt-height:100dvh;
+  --rt-keyboard:0px;
+  position:fixed;
+  pointer-events:none;
+  z-index:29;
+  right:var(--rt-gap);
+  bottom:var(--rt-bottom);
+  font-size:14px;
+  line-height:1.62;
+  color:#f7f6f3;
+  letter-spacing:.01em;
+  text-align:left;
+}
+#rota .rt-launch,#rt-panel { pointer-events:auto }
+#rota [hidden] { display:none!important }
+#rota .rt-sprite {
+  display:block;
+  width:100%;
+  aspect-ratio:192/208;
+  position:relative;
+  overflow:hidden;
+  contain:paint;
+  pointer-events:none;
+  font-size:12px;
+  line-height:48px;
+  text-align:center;
+}
+#rota .rt-sprite img {
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  max-width:none;
+  width:800%;
+  height:900%;
+  user-select:none;
+}
+#rota .rt-launch {
+  position:relative;
+  width:clamp(58px,5.2vw,78px);
+  display:block;
+  border-radius:50%;
+  transform-origin:100% 100%;
+  filter:drop-shadow(0 3px 3px #000b);
+}
+#rota .rt-hint {
+  position:absolute;
+  width:max-content;
+  top:50%;
+  right:calc(100% + 5px);
+  transform:translateY(-50%);
+  padding:7px 13px;
+  border:1px solid #ffffff2b;
+  border-radius:18px;
+  color:#fff;
+  background:#161619f7;
+  font-size:13px;
+  opacity:0;
+  transition:opacity .18s ease;
+  pointer-events:none;
+}
+#rota .rt-launch:is(:hover,:focus-visible) .rt-hint { opacity:1 }
+#rt-panel {
+  position:absolute;
+  bottom:var(--rt-keyboard);
+  right:0;
+  border-radius:23px;
+  width:min(386px,calc(100vw - var(--rt-gap)*2));
+  height:min(486px,calc(var(--rt-height) - var(--rt-bottom) - 14px));
+  background:linear-gradient(145deg,#1b1c20f7,#0e0e11fc 62%);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:0 10px 52px #0009,inset 0 1px 0 #ffffff0b;
+  border:1px solid #ffffff30;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-columns:minmax(0,1fr);
+  overflow:hidden;
+}
+#rota .rt-heading {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 40px;
+  gap:10px;
+  align-items:center;
+  padding:14px 10px 14px 14px;
+  border-bottom:1px solid #ffffff1f;
+}
+#rota .rt-heading h2 {font:600 18px/1.4 Geist,system-ui,sans-serif;letter-spacing:.01em}
+#rt-limit {color:#b8b8c1;font-size:12px;line-height:1.5;margin:2px 0 0}
+#rota .rt-close,#rota button[type=submit] {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none}
+#rota .rt-close {align-self:start}
+#rota .rt-close:hover {background:#ffffff0f}
+#rota svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#rota .rt-log {
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#ffffff38 transparent;
+  padding:18px;
+  scroll-padding:16px;
+}
+#rota .rt-log:focus-visible {outline-offset:-3px}
+#rota .rt-log p {white-space:pre-line;overflow-wrap:anywhere;line-height:1.72}
+#rota .rt-log>div+div {margin-top:14px}
+#rota .rt-user {width:fit-content;max-width:90%;padding:8px 13px;border-radius:17px 17px 5px 17px;background:#323238;margin-left:auto}
+#rota .rt-reply p+button {margin-top:9px}
+#rota .rt-reply button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:10px;
+  line-height:1.45;
+  min-height:39px;
+  padding:8px 2px;
+  color:var(--gold,#f4d592);
+  border-bottom:1px solid #ffffff20;
+  overflow-wrap:anywhere;
+}
+#rota .rt-reply button::after {content:'→';font-size:17px}
+#rota .rt-reply button:hover {color:#fff}
+#rota .rt-choices {display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px 0}
+#rota .rt-choices button {font-size:12px;min-height:34px;padding:5px 10px;border-radius:18px;line-height:1.35;border:1px solid #ffffff39;background:#ffffff03}
+#rota .rt-choices button:hover {border-color:var(--gold,#f4d592)}
+#rota form {display:flex;gap:7px;align-items:center;padding:4px;margin:12px 14px 14px;background:#0007;border-radius:30px;border:1px solid #ffffff38}
+#rota form:focus-within {border-color:var(--gold,#f4d592)}
+#rota input {min-width:0;flex:1;background:none;border:0;outline:none;box-shadow:none;font-size:16px;padding:0 0 0 12px;height:40px;line-height:1.4;color:#fff}
+#rota input::placeholder {color:#97979f;font-size:14px}
+#rota button[type=submit] {background:var(--gold,#f4d592);color:#0d0d0d}
+#rota button[type=submit]:disabled {background:#303035;color:#98989e;cursor:default}
+#rota button[type=submit]:enabled:hover {background:#fff}
+@media(max-width:730px) {
+  #rota {--rt-gap:max(10px,env(safe-area-inset-right));--rt-bottom:max(12px,env(safe-area-inset-bottom))}
+  #rota .rt-launch {width:53px}
+  #rt-panel {height:min(488px,calc(var(--rt-height) - var(--rt-bottom) - 10px))}
+  #rota .rt-log {padding:14px}
+  #rota .rt-choices {padding-inline:12px}
+  #rota .rt-choices button {min-height:38px;padding-inline:8px}
+  #rota .rt-reply button {min-height:44px}
+}
+@media(max-width:363px),(max-height:520px) {
+  #rota .rt-heading {grid-template-columns:38px minmax(0,1fr) 36px;gap:6px;padding:9px}
+  #rota .rt-heading h2 {font-size:16px}
+  #rota .rt-choices {padding-inline:9px;gap:4px}
+  #rota form {margin:8px 10px 11px}
+  #rt-limit {font-size:11px}
+}
+@media(max-height:350px) {
+  #rota .rt-choices {display:none}
+  #rota .rt-heading {padding-block:4px}
+  #rota .rt-log {padding-block:8px}
+  #rota form {margin-block:5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #rt-panel {animation:rt-present .21s ease-out}
+  #rota .rt-launch:is(:hover,:focus-visible) .rt-sprite img {animation:rt-wave .56s steps(3,end) 2 alternate}
+  #rota .rt-speaking .rt-sprite img {animation:rt-magic .38s steps(5,end) 2 alternate}
+  @keyframes rt-present {from {opacity:0;transform:translateY(5px)}to {opacity:1;transform:none}}
+  @keyframes rt-wave {from {transform:translate(0,-33.333333%)}to {transform:translate(-37.5%,-33.333333%)}}
+  @keyframes rt-magic {from {transform:translate(0,-88.888889%)}to {transform:translate(-62.5%,-88.888889%)}}
+}
+
+@media(min-width:731px) {
+  #rota .rt-launch { will-change:transform }
+  #rota .rt-launch.rt-tucked { transform:var(--rt-tuck,none) }
+}
+@media(min-width:731px) and (prefers-reduced-motion:no-preference) {
+  #rota .rt-launch { transition:transform .32s cubic-bezier(.22,.76,.26,1) }
+  #rota .rt-launch.rt-tucked { transition-duration:.2s }
+}
+@media(max-width:730px){
+ #rota .rt-launch{position:fixed;top:3px;right:calc(5vw + 75px);width:42px}
+ #rota .rt-hint{display:none}
+ #rota:has(#rt-panel:not([hidden])){z-index:32}
+}
+
+/* Conversation and the compact, in-page guide share the same composer. */
+#rt-panel {
+  --edge:rgba(216,224,242,.14);
+  display:flex;flex-direction:column;
+  height:min(465px,calc(var(--rt-height) - var(--rt-bottom) - 12px));
+  width:min(382px,calc(100vw - var(--rt-gap)*2));
+  border-color:rgba(188,204,231,.23);
+  background:linear-gradient(142deg,#191e29f5,#090b11f7 72%);
+  box-shadow:0 18px 70px #0009,inset 0 1px #ffffff0d;
+}
+#rota .rt-heading{display:flex;gap:6px;align-items:center;padding:10px 10px 10px 14px;border-color:var(--edge)}
+#rota .rt-heading .rt-sprite{width:40px;flex:none;margin-right:4px}
+#rota .rt-heading h2{font-size:15px;letter-spacing:.04em}
+#rota .rt-heading button{align-self:center;flex:none;border-radius:50%;display:grid;place-items:center;color:#d8dce6;width:34px;height:34px}
+#rota .rt-heading button:hover{color:white;background:#ffffff12}
+#rota .rt-heading button svg{width:18px;height:18px;stroke-width:1.6}
+.rt-titles{flex:1;min-width:0}
+.rt-place{font-size:12px;color:var(--gold);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;line-height:1.55}
+#rota .rt-log{flex:1;min-height:56px;overflow-anchor:none}
+#rota .rt-log p{line-break:strict}
+#rota .rt-reply button{border-bottom-color:var(--edge);text-align:start}
+#rota .rt-reply button::after{content:'›';font-size:19px;line-height:1}
+#rota .rt-user{background:#f5dfb013;border:1px solid #eed69e1f}
+#rota .rt-choices{padding-top:9px;gap:6px}
+#rota .rt-choices button{font-size:12px;padding-inline:10px;border-color:#e1e6ef38}
+#rota form{margin:10px 12px 5px;border-color:#dbe0ed4a}
+#rota form:focus-within{border-color:#f4d592bf}
+#rt-limit{font-size:11px;line-height:1.4;margin:3px 12px 12px;text-align:center;color:#a7adb9}
+#rota .rt-state{color:var(--gold);font-size:13px;padding:3px 16px}
+#rota .rt-brief{padding:2px 16px 6px;overflow:auto;overscroll-behavior:contain;min-height:30px;max-height:5.2em;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+#rota.rt-guiding #rt-panel{height:auto;max-height:calc(var(--rt-height) - var(--rt-bottom) - 12px);box-shadow:0 12px 48px #0005,inset 0 1px #ffffff09}
+#rota.rt-guiding .rt-heading{border:0;padding:8px 10px}
+#rota.rt-guiding .rt-heading .rt-sprite{width:35px}
+#rota.rt-guiding .rt-titles{display:flex;gap:9px;align-items:center}
+#rota.rt-guiding .rt-place{font-size:13px}
+#rota.rt-guiding .rt-heading h2{font-size:13px}
+#rota.rt-guiding form{margin:6px 10px 0;padding:3px}
+#rota.rt-guiding #rt-limit{margin:6px 8px 9px}
+#rota.rt-guiding form input,#rota.rt-guiding button[type=submit]{height:35px}
+#rota.rt-guiding button[type=submit]{width:35px}
+#rota.rt-short .rt-choices{display:none}
+#rota.rt-short .rt-heading{padding-block:3px}
+#rota.rt-short .rt-log{min-height:24px;padding-block:7px}
+#rota.rt-short form{margin-block:5px}
+#rota.rt-short #rt-limit{margin-block:0 5px}
+.rt-target{outline:1px solid var(--gold);outline-offset:6px;border-radius:6px}
+@media(prefers-reduced-motion:no-preference) {
+  .rt-target{animation:rt-attention 2.4s ease-out both}
+  @keyframes rt-attention{0%,100%{outline-color:transparent}18%,63%{outline-color:#ffda88ac}}
+}
+@media(min-width:731px) {
+  #rota.rt-left #rt-panel{right:auto;left:calc(var(--rt-gap) * 2 - 100vw);width:clamp(304px,34vw,390px)}
+}
+@media(max-width:730px) {
+  #rota .rt-heading{padding:8px 8px 8px 10px;gap:4px}
+  #rota .rt-heading button{width:37px;height:37px}
+  #rota .rt-choices{padding-inline:10px;gap:4px}
+  #rota .rt-choices button{padding-inline:8px;font-size:12px}
+  #rota .rt-brief{max-height:min(5.3em,21dvh)}
+  #rota.rt-guiding #rt-panel{border-radius:20px}
+  main:has(~#rota.rt-guiding){padding-bottom:210px}
+}
+@media(max-width:370px){
+  #rota .rt-choices{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  #rota .rt-choices button{flex:none}
+  #rt-limit{font-size:10.5px}
+}
+
+#rt-panel:not(:has(.rt-user)){height:auto;max-height:calc(var(--rt-height) - var(--rt-bottom) - 12px)}
+#rt-panel:not(:has(.rt-user)) .rt-log{flex:auto;padding-bottom:10px}
+#rota .rt-brief:focus{outline:none}
+#rota.rt-guiding form:has(+[hidden]){margin-bottom:10px}
+#rota .rt-brief{scrollbar-width:thin;scrollbar-color:#ffffff42 transparent}
+#rota .rt-choices button:disabled{opacity:.5;cursor:wait}
+h1.rt-target,h2.rt-target,.kmcv-name.rt-target{outline:0;animation:rt-title 2s ease-out}
+@keyframes rt-title{0%,100%{color:inherit}30%{color:var(--gold)}}
+@media(min-width:731px){
+  #rota.rt-left:not(.rt-guiding) #rt-panel{width:min(382px,43vw)}
+  main:has(~#rota.rt-left.rt-guiding) .planetView:has(.pager){align-self:start;padding-top:clamp(6px,2vh,24px)}
+  main:has(~#rota.rt-left.rt-guiding) .planetView:has(.pager) .globe{max-width:max(160px,calc(100dvh - 536px))}
+}
+@media(min-width:731px) and (max-height:740px){
+  main:has(~#rota.rt-left.rt-guiding) .planetView .nextplace{display:none}
+  main:has(~#rota.rt-left.rt-guiding) .planetView:has(.pager) .globe{max-width:max(150px,calc(100dvh - 494px))}
+}
+
+/* ROTA thinks, waves hello, and switches to the response animation.
+   Keep the composer and shortcuts in place throughout the introduction. */
+#rota .rt-about{flex:none;font-size:12px;color:var(--gold);padding:6px 11px;border-radius:20px;background:#f4d5920d}
+#rota .rt-about:hover{color:#fff;background:#f4d59218}
+#rt-panel:has(.rt-user) .rt-about,#rota.rt-guiding .rt-about{display:none}
+#rota .rt-state{display:flex;align-items:center;gap:9px;font-size:12px;min-height:28px;color:#c7ccda}
+#rota .rt-dots{display:flex;align-items:center;gap:4px;color:var(--gold)}
+#rota .rt-dots i{width:4px;height:4px;border-radius:50%;background:currentColor}
+#rota .rt-reply p{background:#e6edff08;border:1px solid #d6e5ff0a;border-radius:5px 16px 16px;padding:10px 13px}
+#rt-panel:not(:has(.rt-user)) .rt-log{padding:18px 16px 10px}
+#rt-panel:not(:has(.rt-user)) .rt-log p{border:0;border-radius:0;background:linear-gradient(#ffe0a780,#f9d98a26) 0 0/1px 100% no-repeat;padding:0 0 0 12px}
+#rt-panel.rt-intro .rt-log{display:none}
+#rota .rt-intro .rt-state{min-height:calc(3 * 1.72 * 14px + 28px);padding:18px 20px 10px}
+#rota .rt-intro .rt-choices{opacity:.72}
+#rota .rt-choices{transition:opacity .28s ease}
+#rota .rt-choices button{transition:color .2s,background .2s,border-color .2s}
+#rota .rt-choices button:hover{background:#f4d59209}
+@media(prefers-reduced-motion:no-preference){
+ #rota .rt-thinking .rt-sprite img{animation:rt-think 1.6s steps(4,end) infinite}
+ #rota .rt-hello .rt-sprite img{animation:rt-wave .56s steps(3,end) 2 alternate}
+ #rota .rt-dots i{animation:rt-pulse .9s ease-in-out infinite}
+ #rota .rt-dots i:nth-child(2){animation-delay:.13s}
+ #rota .rt-dots i:nth-child(3){animation-delay:.26s}
+ #rota .rt-reply,#rota .rt-user{animation:rt-answer .26s cubic-bezier(.2,.8,.3,1)}
+ @keyframes rt-think{from{transform:translate(0,-55.555556%)}to{transform:translate(-50%,-55.555556%)}}
+ @keyframes rt-pulse{0%,65%,100%{opacity:.35;transform:none}32%{opacity:1;transform:translateY(-3px);box-shadow:0 0 6px #fde3a477}}
+ @keyframes rt-answer{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+
+/* A clipped reply always has a visible path to the complete answer. */
+#rota .rt-history span{display:none}
+#rota .rt-heading .rt-history.rt-more{width:auto;gap:3px;display:flex;padding:0 7px;color:var(--gold);font-size:12px}
+#rota .rt-more span{display:inline}
+#rota .rt-more svg{width:14px;height:14px}
+#rota .rt-brief{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-block:0;margin:2px 16px 6px;padding-inline:0;max-height:4.8em}
+@media(max-height:480px){
+ #rota .rt-brief{-webkit-line-clamp:2;max-height:3.2em}
+}
+@media(max-width:380px){
+ #rota:not(.rt-short) .rt-choices{flex-wrap:wrap;overflow-x:visible}
+ #rota .rt-choices button{min-height:34px;padding:5px 8px}
+}

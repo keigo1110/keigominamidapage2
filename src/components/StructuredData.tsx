@@ -1,4 +1,6 @@
 import { toScholarlyArticles } from '@/data/research'
+import { profileFacts } from '@/data/profile'
+import { homePageCopy } from '@/lib/pageMetadata'
 import {
   ORGANIZATION_ID,
   PERSON_ID,
@@ -65,8 +67,10 @@ function webPage(options: {
 const personSchema = {
   '@type': 'Person',
   '@id': PERSON_ID,
-  name: 'Keigo Minamida',
-  alternateName: ['南田桂吾', 'みなみだけいご', 'けいごみなみだ'],
+  name: profileFacts.name.en,
+  givenName: 'Keigo',
+  familyName: 'Minamida',
+  alternateName: [profileFacts.name.ja, 'みなみだけいご', 'けいごみなみだ', 'Minamida Keigo', 'keigominamida'],
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/myface.jpg`,
   description:
@@ -121,7 +125,8 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: 'Keigo Minamida Portfolio',
+  name: profileFacts.name.en,
+  alternateName: profileFacts.name.ja,
   description:
     'Portfolio of Keigo Minamida (南田桂吾) — Researcher, Entrepreneur, and Software Developer at The University of Tokyo.',
   author: { '@id': PERSON_ID },
@@ -173,21 +178,15 @@ export function SiteIdentityStructuredData() {
 export async function HomeStructuredData() {
   const locale = await getRequestLocale()
   const home = absoluteLocalized('/', locale)
-  const name = locale === 'ja' ? '南田桂吾' : 'Keigo Minamida'
+  const { title: name, description } = homePageCopy[locale]
 
   return (
     <JsonLd
       graph={[
-        webPage({
-          id: `${home}#webpage`,
-          url: home,
-          name,
-          description:
-            locale === 'ja'
-              ? '南田桂吾は東京大学大学院 学際情報学府・石黒研究室の博士課程学生。HCI、人間拡張、コンピュータビジョンを研究し、インタラクティブ作品と自転車安全のスタートアップ wakabar に取り組む。'
-              : 'Keigo Minamida (南田桂吾) is a doctoral student at The University of Tokyo specializing in HCI, Augmented Humans, and Computer Vision. Researcher, entrepreneur, and creator of interactive art and IoT solutions.',
-          locale,
-        }),
+        {
+          ...webPage({ id: `${home}#webpage`, url: home, name, description, locale }),
+          mainEntity: { '@id': PERSON_ID },
+        },
         breadcrumb([{ name: locale === 'ja' ? 'ホーム' : 'Home', path: home }]),
         {
           '@type': 'FAQPage',

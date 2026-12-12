@@ -198,6 +198,7 @@ export const ja = {
     experience8Link5: '津田一郎の『千夜千冊エディション』を謎る⑮『宇宙と素粒子』で天上と地上をつなぐ法則を謎る',
     experience8Link6: '津田一郎の『千夜千冊エディション』を謎る⑯『ことば漬』で文字の魔力を謎る',
     experience8Link7: '津田一郎の『千夜千冊エディション』を謎る⑰ 『宇宙と素粒子』でエントロピーと情報を謎る',
+    experience8Link8: '津田一郎の『千夜千冊エディション』を謎る⑱ 『少年の憂鬱』で連想記憶を謎る',
     experience9: 'Sony CSL',
     experience9Description: 'リサーチアシスタント',
     experience9Date: '2026年6月〜',
@@ -244,7 +245,7 @@ export const ja = {
     contact: 'お問い合わせ',
 
     // Missing translations
-    profileAlt: '南田圭吾のプロフィール写真',
+    profileAlt: '南田桂吾のプロフィール写真',
     university: '東京大学',
     location: '東京, 日本',
     academicYear: '博士1年',

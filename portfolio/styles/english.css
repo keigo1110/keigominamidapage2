@@ -1,0 +1,33 @@
+/* The Latin wordmark and the longer navigation labels share the same header. */
+html[lang="en"] .top :is(.wordmark,.tabs a){letter-spacing:-.015em}
+html[lang="en"] .lead :is(.thesis,.statement,.school,.linkline),
+html[lang="en"] :is(.story,.data,.prose) p{letter-spacing:normal;line-height:1.55;text-wrap:pretty}
+html[lang="en"] .school span{font-size:.82em;color:#b7bbc5;display:inline-block;margin-left:.8em}
+html[lang="en"] .lead .featuretitle{letter-spacing:-.045em;line-height:1.04}
+html[lang="en"] .lead.start .featuretitle{font-size:clamp(36px,4.45vw,70px)}
+html[lang="en"] .solar .orb .tag{letter-spacing:0}
+html[lang="en"] .kmcv-buttons button{letter-spacing:normal}
+html[lang="en"] .kmcv-heading h2{letter-spacing:-.025em}
+html[lang="en"] .kmcv-entry{overflow-wrap:break-word}
+html[lang="en"] .kmcv-name{letter-spacing:-.01em}
+html[lang="en"] .rt-choices button{letter-spacing:0}
+@media(max-width:730px){
+ html[lang="en"] .top .wordmark{font-size:clamp(14px,4.4vw,20px)}
+ html[lang="en"] .top .tabs a{font-size:clamp(12px,3.42vw,15px)}
+ html[lang="en"] .lead.start .featuretitle{font-size:clamp(40px,10vw,58px)}
+ html[lang="en"] .school span{font-size:.8em}
+ html[lang="en"] .solar .orb .tag{font-size:clamp(11px,3vw,14px)}
+}
+@media(min-width:681px) and (max-width:840px){
+ html[lang="en"] .kmcv-buttons{gap:clamp(12px,2.5vw,22px)}
+ html[lang="en"] .kmcv-buttons button{font-size:14px;gap:5px}
+}
+@media(min-width:731px) and (max-width:940px){
+ html[lang="en"] .school span{display:block;margin-left:0}
+}
+@media(max-width:480px){
+ html[lang="en"] .kmcv-buttons{grid-template-columns:.89fr .95fr 1.12fr 1.04fr}
+}
+@media(max-width:350px){
+ html[lang="en"] .kmcv-buttons button{font-size:13px}
+}

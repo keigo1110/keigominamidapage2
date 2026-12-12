@@ -1,24 +1,26 @@
 import type { Metadata } from 'next'
 import type { Locale } from '@/lib/locale'
 import { localizedPath } from '@/lib/locale'
+import { profileFacts } from '@/data/profile'
 import { SITE_URL } from '@/data/site'
 
 type PageKey = 'home' | 'artwork' | 'startup' | 'experience' | 'rota'
 
-const pages = {
-  home: {
-    path: '/',
-    en: {
-      title: 'Keigo Minamida',
-      description:
-        'Keigo Minamida (南田桂吾) is a doctoral student at The University of Tokyo specializing in HCI, Augmented Humans, and Computer Vision. Researcher, entrepreneur, and creator of interactive art and IoT solutions.',
-    },
-    ja: {
-      title: '南田桂吾',
-      description:
-        '南田桂吾は東京大学大学院 学際情報学府・石黒研究室の博士課程学生。HCI、人間拡張、コンピュータビジョンを研究し、インタラクティブ作品と自転車安全のスタートアップ wakabar に取り組む。',
-    },
+export const homePageCopy = {
+  en: {
+    title: profileFacts.name.en,
+    description:
+      'Keigo Minamida (南田桂吾) researches humanoid teleoperation, 3D reconstruction and human augmentation at the University of Tokyo. He creates interactive art with 4ZIGEN and develops the cycling app wakabar.',
   },
+  ja: {
+    title: profileFacts.name.ja,
+    description:
+      '南田桂吾（Keigo Minamida）は東京大学大学院でヒューマノイドの遠隔操作、3次元再構成、人間拡張を研究しています。4ZIGENでの作品制作やサイクリングアプリ「wakabar」の開発にも取り組んでいます。',
+  },
+} as const
+
+const pages = {
+  home: { path: '/', ...homePageCopy },
   artwork: {
     path: '/artwork',
     en: {
@@ -73,6 +75,13 @@ const pages = {
   },
 } as const satisfies Record<PageKey, { path: string; en: { title: string; description: string }; ja: { title: string; description: string } }>
 
+function descriptionsFor(locale: Locale) {
+  return Object.fromEntries(Object.entries(pages).map(([page, entry]) => [page, entry[locale].description])) as Record<PageKey, string>
+}
+
+// Keep descriptions in sync when the gallery changes tabs without reloading.
+export const pageDescriptions = { ja: descriptionsFor('ja'), en: descriptionsFor('en') }
+
 function absolute(path: string) {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`
 }
@@ -83,10 +92,11 @@ export function pageMetadata(page: PageKey, locale: Locale): Metadata {
   const canonical = localizedPath(entry.path, locale)
   const enPath = entry.path
   const jaPath = localizedPath(entry.path, 'ja')
+  // The home title is already the full name. Bypass the layout's suffix.
   const title = page === 'home' ? { absolute: copy.title } : copy.title
   const image = page === 'rota'
     ? [{ url: '/images/rota/portrait.png', width: 960, height: 960, alt: locale === 'ja' ? '計算機魔法使い ROTA' : 'ROTA, computational wizard' }]
-    : [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: locale === 'ja' ? '南田桂吾のポートフォリオ' : 'Keigo Minamida Portfolio' }]
+    : [{ url: '/opengraph-image', width: 1200, height: 630, alt: profileFacts.name.en }]
 
   return {
     title,
@@ -108,7 +118,7 @@ export function pageMetadata(page: PageKey, locale: Locale): Metadata {
       title: copy.title,
       description: copy.description,
       url: absolute(canonical),
-      siteName: locale === 'ja' ? '南田桂吾' : 'Keigo Minamida Portfolio',
+      siteName: profileFacts.name[locale],
       locale: locale === 'ja' ? 'ja_JP' : 'en_US',
       alternateLocale: locale === 'ja' ? ['en_US'] : ['ja_JP'],
       type: 'website',
@@ -118,7 +128,7 @@ export function pageMetadata(page: PageKey, locale: Locale): Metadata {
       card: page === 'rota' ? 'summary' : 'summary_large_image',
       title: copy.title,
       description: copy.description,
-      ...(page === 'rota' ? { images: ['/images/rota/portrait.png'] } : {}),
+      images: image,
     },
     robots: { index: true, follow: true },
   }

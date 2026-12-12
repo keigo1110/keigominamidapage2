@@ -1,16 +1,8 @@
-import { IndexableSummary } from '@/components/IndexableSummary'
-import { RefinedStartupSection } from '@/components/sections/RefinedStartupSection'
-import { StartupStructuredData } from '@/components/StructuredData'
+import { Portfolio } from '@/components/Portfolio'
 import { pageMetadata } from '@/lib/pageMetadata'
 
 export const metadata = pageMetadata('startup', 'en')
 
-export default function StartupPage() {
-  return (
-    <>
-      <StartupStructuredData />
-      <IndexableSummary page="startup" />
-      <RefinedStartupSection />
-    </>
-  );
+export default function Page() {
+  return <Portfolio page="startup" locale="en" />
 }

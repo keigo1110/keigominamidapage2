@@ -1,0 +1,105 @@
+.top{background:#000c;backdrop-filter:saturate(150%) blur(22px);-webkit-backdrop-filter:saturate(150%) blur(22px)}
+.tabs{position:relative;gap:3px}
+.tabs a{padding-inline:1.04em;letter-spacing:.025em;font-weight:475;color:#aaa8a6;white-space:nowrap}
+.tabs a[aria-current]{color:#f2efe9}
+.nav-liquid-glass{position:absolute;left:0;top:50%;margin-top:-1.14em;height:2.28em;border-radius:999px;pointer-events:none}
+.tools{gap:clamp(15px,1.65vw,30px)}
+.orb>canvas,.orb img{display:block;width:100%;height:100%;border-radius:50%;background:#000;position:relative}
+.orb:before{box-shadow:-4px -5px 24px #e1eaff1f}
+.orb:after{transition:box-shadow .28s;box-shadow:inset .7px .5px 1px #feecc475,inset -.4px -1px 1px #e5f2ff14}
+.orb:is(:hover,:focus-visible)::after{box-shadow:inset 1px .5px 1px #fffffed9,0 0 19px #d2e2ff2e}
+.orb:is(:hover,:focus-visible) .flag circle{filter:drop-shadow(0 0 6px #ffda80);fill:white}
+.orb.k1{--a:91%}
+.orb.k2{--x:70%;--y:76%;--d:22.5%;--a:102%;--b:86%}
+.orb.k3{--x:31%;--y:52%;--d:41%;--a:76%;--b:98%}
+.orb.k4{--x:72%;--y:28%;--d:24%;--a:102%;--b:86%}
+.orb.k6{--x:68%;--y:79%;--d:20%;--a:112%;--b:87%}
+.orb.k6 .flag{width:30%}
+.orb.k0 .flag{width:21%}
+.orb.k2 .flag{transform:translate(-84%,90%)}
+.orb.k3 .flag{width:20%}
+.pin[hidden]{display:none}
+.controlCloud{height:38px;width:38px;position:absolute;right:0;bottom:0;display:grid;place-items:center;color:#abb0bc;z-index:2;border-radius:50%}
+.controlCloud svg{width:23px;height:23px;padding:2px;border:1px solid #797c8277;border-radius:50%}
+.controlCloud:hover{color:#fff}
+.planetView .controlCloud{right:11%;bottom:23%}
+@media(prefers-reduced-motion:reduce){.controlCloud{display:none}}
+.list .pic .sim{display:none}
+.bottom{padding:29px max(72px,5vw) 40px 0;border-top:1px solid #ffffff28;display:flex;justify-content:space-between;gap:12px;color:#9a9ba2;margin-top:clamp(70px,7vw,120px);font-size:clamp(13px,1vw,16px);letter-spacing:.014em}
+.market,.getApp,.browserBadge,.company{display:flex;flex-wrap:wrap;align-items:center}
+.market{justify-content:space-between;gap:28px 62px}
+.getApp{gap:8px 15px}
+.market a{transition:opacity .23s}
+.market a:hover{opacity:.79}
+.company{gap:12px}
+.company img{width:36px;border-radius:9px}
+.getApp img{height:46px;width:auto}
+.getApp img.gplay{height:60px;margin-inline:-8px}
+.browserBadge{height:46px;padding:0 11px;gap:8px;border:1px solid #a6a6a6;border-radius:7px;line-height:1.15}
+.browserBadge svg{width:28px}
+.browserBadge strong,.browserBadge small{display:block}
+.browserBadge strong{font-size:13px;letter-spacing:.015em}
+.browserBadge small{font-size:11px;margin-bottom:2px}
+.browserBadge:hover{color:white}
+@media(min-width:891px) and (max-width:1120px){
+ .orb.k2{--x:66%;--a:92%}
+ .orb.k1{--x:72%}
+}
+@media(min-width:731px) and (max-width:890px){
+ .orb.k1{--a:38%}
+ .orb.k2{--x:65%;--a:57%;--b:104%;--d:27%}
+ .orb.k3{--x:27%;--y:54%;--d:45%}
+ .orb.k4{--x:73%;--y:24%;--a:52%;--b:101%;--d:28%}
+ .orb.k6{--x:69%;--y:73%;--a:75%;--b:98%;--d:27%}
+}
+@media(max-width:730px){
+ .tabs{gap:0;justify-content:space-between;align-self:start;margin-inline:-8px}
+ .tabs a{min-height:39px;padding-inline:.87em;letter-spacing:.01em}
+ .nav-liquid-glass{height:34px;margin-top:-17px}
+ .orb.k0{--x:24%;--d:43%;--y:52%;--b:104%}
+ .orb.k1{--a:8%;--x:73%;--y:31%}
+ .orb.k2{--x:62%;--d:29%;--a:50%;--y:78%}
+ .orb.k2 .tag,.orb.k2 .flag{left:43%;bottom:99%}
+ .orb.k2 .flag{transform:translate(-41%,99%)}
+ .orb.k3{--x:25%;--d:45%;--a:41%;--b:104%;--y:51%}
+ .orb.k4{--x:74%;--d:32%;--a:15%;--b:102%;--y:29%}
+ .orb.k6{--x:66%;--d:28%;--a:86%;--b:86%;--y:77%}
+ .controlCloud{right:-6px;bottom:-9px}
+ .planetView .controlCloud{right:0;bottom:26%}
+ .bottom{flex-direction:column;font-size:12px;gap:3px;padding:23px 44px 30px 0}
+ .getApp{gap:6px 12px}
+ .browserBadge{height:41px;padding:0 8px;gap:6px}
+ .browserBadge strong{font-size:12px}
+ .getApp img{height:41px}
+ .getApp img.gplay{height:54px}
+ .market{gap:14px}
+}
+@media(max-width:380px){
+ .tabs a{padding-inline:.58em}
+ .orb.k2 .tag,.orb.k2 .flag{left:36%}
+ .orb.k1 .flag{transform:translate(-6%,98%) scaleX(-1)}
+ .orb.k1{--x:74%;--a:-1%}
+}
+
+.story h1 span{display:inline-block}
+.pin:before,.pin:after{pointer-events:none}
+@media(hover:none){.pin:not([aria-current]):hover b{color:white;border-color:#faf6de;background:#090909e6;box-shadow:0 1px 6px #0007}}
+@media(max-width:730px){
+ .orb.k2{--y:82%;--d:27%}
+ .hero:has(.k0) .sky{aspect-ratio:1.29}
+ .orb.k1{--y:29%}
+ .orb.k2 .tag,.orb.k2 .flag{left:40%;bottom:102%}
+ .controlCloud{bottom:0}
+ .story h1 span{font-size:.91em;line-height:1.3}
+}
+@media(max-width:350px){.orb.k2 .tag,.orb.k2 .flag{left:29%}}
+@media(min-width:891px){.orb.k0{--a:69%}}
+
+.move-globe{font-size:12px;letter-spacing:.06em;color:#afb1b7;line-height:1.7;margin-top:18px;transition:opacity .3s;position:relative}
+.move-globe.used{opacity:0}
+.move-globe+.pager{margin-top:7px}
+.destination .ic{display:none}
+@media(min-width:731px){.destination{padding-right:76px}}
+@media(max-width:730px){.move-globe{margin-top:10px}.destination{padding-right:40px}}
+
+@media(max-width:730px){.bottom{padding-right:0}.story .destination,.destinations .destination{padding-right:2px}}

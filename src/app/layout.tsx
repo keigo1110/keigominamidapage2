@@ -1,12 +1,6 @@
-import { TranslationProvider } from '../contexts/TranslationContext'
-import { ThemeProvider } from '../contexts/ThemeContext'
 import { SiteIdentityStructuredData } from '../components/StructuredData'
-import { Navigation } from '../components/layout/Navigation'
-import { Footer } from '../components/layout/Footer'
-import { PortfolioAgent } from '../components/portfolio-agent/PortfolioAgent'
-import { SkipLink } from '../components/SkipLink'
-import { PageTransition } from '../components/PageTransition'
-import { ScrollEnchantment } from '../components/ScrollEnchantment'
+import { SITE_URL } from '@/data/site'
+import { homePageCopy, pageMetadata } from '@/lib/pageMetadata'
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
@@ -39,14 +33,16 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const headerList = await headers()
   const locale = headerList.get('x-locale') === 'ja' ? 'ja' : 'en'
+  const { title: name, description } = homePageCopy[locale]
+  const home = pageMetadata('home', locale)
 
   return {
-  metadataBase: new URL('https://keigominamida.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: locale === 'ja' ? '南田桂吾' : 'Keigo Minamida',
-    template: locale === 'ja' ? '%s | 南田桂吾' : '%s | Keigo Minamida',
+    default: name,
+    template: `%s | ${name}`,
   },
-  description: 'Keigo Minamida (南田桂吾) is a doctoral student at The University of Tokyo specializing in HCI, Augmented Humans, and Computer Vision. Researcher, entrepreneur, and creator of interactive art and IoT solutions.',
+  description,
   keywords: [
     "Keigo Minamida",
     "南田桂吾",
@@ -74,39 +70,13 @@ export async function generateMetadata(): Promise<Metadata> {
     "interactive art",
     "GUGEN2024",
   ],
-  authors: [{ name: "Keigo Minamida", url: "https://keigominamida.com/" }],
-  creator: "Keigo Minamida",
-  publisher: "Keigo Minamida",
+  authors: [{ name, url: `${SITE_URL}/` }],
+  creator: name,
+  publisher: name,
   category: "technology",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: ["ja_JP"],
-    title: "Keigo Minamida",
-    description: "Keigo Minamida (南田桂吾) — Doctoral student at The University of Tokyo. Research in HCI, Augmented Humans, and Computer Vision. Portfolio of projects and creative works.",
-    siteName: "Keigo Minamida Portfolio",
-    url: "https://keigominamida.com/",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Keigo Minamida Portfolio - HCI Research and Creative Technology",
-        type: "image/jpeg",
-      },
-      {
-        url: "/images/og-image-square.jpg",
-        width: 1200,
-        height: 1200,
-        alt: "Keigo Minamida Profile",
-        type: "image/jpeg",
-      },
-    ],
-  },
+  openGraph: home.openGraph,
   twitter: {
-    card: "summary_large_image",
-    title: "Keigo Minamida",
-    description: "Researcher at The University of Tokyo. HCI, Augmented Humans, Computer Vision. Portfolio and projects.",
+    ...home.twitter,
     creator: "@keigominamida",
     site: "@keigominamida",
   },
@@ -127,12 +97,7 @@ export async function generateMetadata(): Promise<Metadata> {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? process.env.GOOGLE_SITE_VERIFICATION,
   },
   alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      ja: "/ja",
-      "x-default": "/",
-    },
+    ...home.alternates,
     types: {
       "text/plain": [
         { url: "/llms.txt", title: "LLM site summary" },
@@ -161,8 +126,8 @@ export async function generateMetadata(): Promise<Metadata> {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "Keigo Minamida",
-    "application-name": "Keigo Minamida Portfolio",
+    "apple-mobile-web-app-title": name,
+    "application-name": name,
     "msapplication-TileColor": "#0C0B0A",
     "msapplication-config": "/browserconfig.xml",
   },
@@ -207,22 +172,7 @@ export default async function RootLayout({
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${geist.className} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
-        <TranslationProvider>
-          <ThemeProvider>
-            <div className="min-h-screen overflow-x-hidden bg-[#0C0B0A] text-[#F2EFE9]">
-              <SkipLink />
-              <ScrollEnchantment />
-              <Navigation />
-              <main id="main-content" className="relative z-10 pt-[4.25rem] sm:pt-[4.5rem]">
-                <PageTransition>
-                  {children}
-                </PageTransition>
-              </main>
-              <Footer />
-              <PortfolioAgent />
-            </div>
-          </ThemeProvider>
-        </TranslationProvider>
+        {children}
         <Analytics />
       </body>
     </html>

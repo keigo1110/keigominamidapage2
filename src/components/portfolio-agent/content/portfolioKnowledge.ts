@@ -39,21 +39,19 @@ interface KnowledgeEntry {
 
 const TOP_K = 5
 
-const ARTWORKS: readonly {
-  index: number
-  year: string
-  teamKey: TranslationKey
-}[] = [
+export const ARTWORKS = [
   { index: 1, year: '2024', teamKey: 'artworkTeam' },
   { index: 2, year: '2024', teamKey: 'artworkTeam' },
   { index: 3, year: '2024', teamKey: 'artworkTeam' },
   { index: 4, year: '2024', teamKey: 'artworkTeam' },
   { index: 5, year: '2024', teamKey: 'artworkTeam' },
   { index: 6, year: '2024', teamKey: 'artworkTeam' },
-  { index: 7, year: '2024', teamKey: 'artworkTeam' },
+  { index: 7, year: '2025', teamKey: 'artworkTeam' },
   { index: 8, year: '2024', teamKey: 'artworkTeam' },
   { index: 9, year: '2026', teamKey: 'artwork9Team' },
-]
+] as const
+
+export const PERSONAL_PROJECT_ORDER = [8, 7, 6, 4, 5, 3, 2, 1] as const
 
 const KIND_QUERY_BOOST: Record<KnowledgeKind, readonly string[]> = {
   research: ['research', 'paper', 'arxiv', 'hci', '研究', '論文'],
@@ -181,8 +179,23 @@ function buildArtworkEntries(): KnowledgeEntry[] {
         team.ja,
         'artwork',
         '制作',
-        '4ZIGEN',
+        ...(artwork.index === 9 ? ['共同制作', '研究収録', 'Rekimoto Lab'] : ['4ZIGEN']),
       ),
+    }
+  })
+}
+
+function buildPersonalProjectEntries(): KnowledgeEntry[] {
+  return PERSONAL_PROJECT_ORDER.map((id) => {
+    const title = both(`oProject${id}`)
+    const summary = both(`oProject${id}Description`)
+    return {
+      id: `personal-project-${id}`,
+      kind: 'artwork',
+      route: '/artwork#otherProjects',
+      title,
+      summary,
+      keywords: uniqueKeywords(title.en, title.ja, '個人制作', 'personal project'),
     }
   })
 }
@@ -252,6 +265,7 @@ const KNOWLEDGE_CORPUS: readonly KnowledgeEntry[] = [
   ...buildResearchEntries(),
   ...buildExperienceEntries(),
   ...buildArtworkEntries(),
+  ...buildPersonalProjectEntries(),
 ]
 
 function formatCatalog(language: Language): string {
@@ -264,6 +278,7 @@ function formatCatalog(language: Language): string {
   return [
     `Research: ${research}`,
     `Artwork: ${artwork}`,
+    `Personal projects: ${PERSONAL_PROJECT_ORDER.map((id) => text(language, `oProject${id}`)).join(' / ')}`,
     `Experience: ${experience}`,
     `Startup: wakabar`,
     `Character: ROTA (/rota)`,

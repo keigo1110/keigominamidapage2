@@ -1,0 +1,13 @@
+.globe.dense,.globe.dense .pin{touch-action:none}
+.film-source{position:absolute;left:48%;top:48%;width:2px;height:2px;opacity:.001;pointer-events:none}
+.watch{display:flex;align-items:center;gap:.6em;color:var(--gold);min-height:44px;margin-top:9px;letter-spacing:.025em;font-size:clamp(15px,1.14vw,18px);transition:color .22s}
+.watch svg{width:1.34em;height:1.34em}
+.watch:hover{color:#fff}
+.story .watch+.links{margin-top:1px}
+#film .papers-head{margin:0;padding:0 .65em .6em}
+#film h2{font-size:clamp(17px,1.3vw,21px);font-weight:500}
+#film p{color:#d2d2d8;font-size:clamp(14px,1.07vw,16px);padding:1em .72em .4em;line-height:1.6}
+
+@media(min-width:1121px){.orb.k0{--a:64%}}
+
+.archiveBook canvas{touch-action:none;cursor:grab}

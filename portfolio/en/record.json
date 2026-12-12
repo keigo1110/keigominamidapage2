@@ -1,0 +1,154 @@
+{
+  "Publications": [
+    {},
+    {},
+    {
+      "title": "SCOPE-GS: Spatial Construction and Viewpoint-aware Online Updating system for Dynamic Environments via Gaussian Splatting.",
+      "sub": "Taiyo Ozaki, Keigo Minamida, Keiko Nakamoto, Tsubasa Ichikawa, Jun Rekimoto\nSpatial Media Conference 2026, Tokyo, Japan"
+    },
+    {},
+    {},
+    {
+      "title": "Integrating robot identification and object recognition for evaluating human-robot collaborative work environments",
+      "sub": "Keigo Minamida, Yoshikazu Ohtsubo\n24th SICE System Integration Division Annual Conference (SI2023), Niigata, Japan"
+    },
+    {
+      "title": "Transferring World Model to unseen task",
+      "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2023/0/JSAI2023_1G5OS21b04/_article/-char/en",
+      "sub": "Yuya Fujisaki, Keigo Minamida, Shohei Hijikata, Chika Sawano, Wataru Kumagai, Yutaka Matsuo\n37th Annual Conference of the Japanese Society for Artificial Intelligence, Fukuoka, Japan"
+    }
+  ],
+  "Awards": [
+    {
+      "title": "Grand Prize and Hosii-ne Award · 4ZIGEN",
+      "links": [{ "name": "Grand Prize and Hosii-ne Award" }, {}]
+    },
+    {
+      "title": "Best Presentation Award",
+      "sub": "Undergraduate Research Presentations, Department of Mechanical Engineering, Faculty of Science and Engineering, Kindai University"
+    },
+    {
+      "title": "Alumni Association President’s Award",
+      "sub": "Kindai University Alumni Association"
+    },
+    {
+      "title": "Rissōin Award and Sekishō Award",
+      "sub": "ISIS Editorial School, 15th Ri Course",
+      "links": [{ "name": "Rissōin Award" }, { "name": "Sekishō Award" }]
+    }
+  ],
+  "Education": [
+    {
+      "date": "2026.04 – Present",
+      "title": "The University of Tokyo",
+      "sub": "Integrated Analysis of Information Course, Graduate School of Interdisciplinary Information Studies\nIshiguro Lab, supervised by Associate Professor Yoshio Ishiguro",
+      "links": [{ "name": "Project student, The University of Tokyo SPRING GX program for future leaders in green transformation (JST SPRING)" }]
+    },
+    {
+      "date": "2024.04 – 2026.03",
+      "title": "The University of Tokyo",
+      "sub": "Integrated Analysis of Information Course, Graduate School of Interdisciplinary Information Studies\nLaboratoire Révolutionnaire et Romantique (Human Augmentation Lab), supervised by Professor Jun Rekimoto",
+      "links": [{ "name": "Selected for WINGS CFS, the World-leading Innovative Graduate Study Program for Co-designing Future Society" }]
+    },
+    {
+      "date": "2020.04 – 2024.03",
+      "title": "Kindai University",
+      "sub": "Intelligent Mechanical Systems Course, Department of Mechanical Engineering, Faculty of Science and Engineering\nMechatronics Lab, supervised by Associate Professor Yoshikazu Ohtsubo"
+    }
+  ],
+  "Experience": [
+    {
+      "date": "2001.11.10",
+      "title": "Born",
+      "sub": "Osaka, Japan"
+    },
+    {
+      "date": "2026.06 – Present",
+      "sub": "Research Assistant"
+    },
+    {
+      "date": "2024.05 – Present",
+      "sub": "Turning ideas into working prototypes",
+      "links": [{ "name": "4ZIGEN website" }]
+    },
+    {
+      "date": "2023.10 – Present",
+      "title": "wakabar Co., Ltd.",
+      "sub": "Engineer"
+    },
+    {
+      "date": "2024.04 – 2024.11",
+      "title": "iii Exhibition 2024",
+      "sub": "Exhibition Producer",
+      "links": [{ "name": "Duration Undulation" }, { "name": "Nani Iu Ten Exhibition" }]
+    },
+    {
+      "date": "2021.04 – 2024.03",
+      "title": "Kindai University Robot Club",
+      "sub": "President"
+    },
+    {
+      "date": "2026.02 – Present",
+      "title": "Illustration Editorial Desk",
+      "sub": "Diagram design and layout",
+      "links": [
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑱ · Associative memory in A Boy’s Melancholy" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑰ · Entropy and information in The Cosmos and Elementary Particles" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑯ · The magic of letters in Kotobazuke" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑮ · Laws linking heaven and earth in The Cosmos and Elementary Particles" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑭ · Connections in The Tale of Genji and Soseki and Omokage Japan" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑬ · The logic of evolution in Information Life" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑪ · The thread of information in Information Life" },
+        { "name": "Ichiro Tsuda’s Senya Sensatsu Edition ⑩ · Emergence in Information Life" }
+      ]
+    },
+    {
+      "date": "2025.05 – Present",
+      "title": "1000sen Editorial Team",
+      "sub": "Diagram design and editing",
+      "links": [{ "name": "Senya Sensatsu (A Thousand Nights, A Thousand Books)" }]
+    },
+    {
+      "date": "2026.05 – 2026.09",
+      "title": "ISIS Editorial School, 57th Shu Course",
+      "sub": "Editorial Instructor",
+      "links": [
+        { "name": "Tozai Haraochi Classroom" },
+        { "name": "Sendatsu Bunko · Paolo Rossi, The Universal Key: The Art of Memory and Combinatory Logic from Lull to Leibniz (Chikuma Gakugei Bunko)" },
+        { "name": "Instructor’s message" }
+      ]
+    },
+    {
+      "date": "2024.04 – 2024.08",
+      "title": "1000sen Editorial Team",
+      "sub": "Diagram design and layout",
+      "links": [
+        { "name": "Night 1850 · Kunio Miura, The Topos of the Chinese" },
+        { "name": "Night 1849 · Robin Dunbar, Grooming, Gossip, and the Evolution of Language" },
+        { "name": "Night 1848 · Koukan Sasaki, The Anthropology of the Sacred and Magical Power" },
+        { "name": "Night 1847 · L. Frank Baum, The Wonderful Wizard of Oz" },
+        { "name": "Night 1846 · Takashi Onuki, Susumu Shimazono, Yoshito Takahashi and Yoichiro Murakami (eds.), Gnosis: Heresy and Modernity" }
+      ]
+    },
+    {
+      "date": "2023.10 – 2024.03",
+      "title": "ISIS Editorial School, 51st Ha Course",
+      "sub": "Editorial Instructor",
+      "links": [
+        { "name": "Ruiji-Soji Classroom" },
+        { "name": "Sendatsu Bunko · Geoffrey West, Scale, vols. 1 and 2 (Hayakawa NF)" },
+        { "name": "P-1 Grand Prix" }
+      ]
+    },
+    {
+      "date": "2023.05 – 2023.09",
+      "title": "ISIS Editorial School, 51st Shu Course",
+      "sub": "Editorial Instructor",
+      "links": [
+        { "name": "Luigi-Soji Classroom" },
+        { "name": "Sendatsu Bunko · Ken Liu (ed.), Broken Stars (Hayakawa Bunko)" },
+        { "name": "Inside the classroom" }
+      ]
+    }
+  ]
+}

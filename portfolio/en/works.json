@@ -1,0 +1,146 @@
+{
+  "research": [
+    {
+      "id": "agency-perception",
+      "desc": "We asked whether people interacting with a humanoid robot could tell if a human or an AI was controlling it.",
+      "links": [{ "name": "Paper" }, {}]
+    },
+    {
+      "id": "warping-the-workspace",
+      "desc": "When we widen the field of view on a Unitree G1, how should we map the operator’s hand movements to the space the robot can reach?",
+      "links": [{ "name": "Paper" }, {}]
+    },
+    {
+      "id": "scope-gs",
+      "desc": "As the scene changes, SCOPE-GS uses the viewer’s position to guide updates to a 3D model built with Gaussian splatting.",
+      "venue": "Spatial Media Conference 2026",
+      "links": [{ "name": "Paper" }]
+    },
+    {
+      "id": "augmented-leap",
+      "desc": "A drone worn on the back adds lift as you jump. We wanted to see what it would feel like to jump under lower gravity.",
+      "links": [{ "name": "Paper" }]
+    },
+    {
+      "id": "incremental-gaussian-splatting",
+      "desc": "As a single camera captures a space, the system updates the parts of the 3D model that have changed.",
+      "links": [{ "name": "Paper" }]
+    },
+    {
+      "id": "recertif",
+      "desc": "Check how a robot’s work is progressing simply by turning to look at it.",
+      "links": [{ "name": "Paper" }, { "name": "Demo" }]
+    },
+    {
+      "id": "fstl",
+      "desc": "Improving pruning techniques. Slides by Fujisaki.",
+      "links": [{ "name": "Paper", "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2023/0/JSAI2023_1G5OS21b04/_article/-char/en" }, { "name": "Slides" }]
+    }
+  ],
+  "team": [
+    {
+      "id": "artwork1",
+      "desc": "An instrument you play in a sandbox. Pat the sand into shapes, tap them, then change their shape to change the sound.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork2",
+      "desc": "What could you make if you could store energy in a supercapacitor and release it whenever you wanted?",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork3",
+      "desc": "Draw with fluffy plastic fibers to make the objects you need, right when you need them.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork4",
+      "desc": "Liquid turns to foam, takes shape and collapses back into liquid. Each time, a different form emerges.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork5",
+      "desc": "Thud. Whoosh. Plop. Bob, bob.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork6",
+      "title": "Nozokō",
+      "desc": "An experiment in extending the reach of scent.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork7",
+      "desc": "A colony of tiny mechanical creatures stirs to life at a touch.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork8",
+      "desc": "A mass of soap bubbles moves back and forth like waves at the water’s edge.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "artwork9",
+      "title": "Rekimoto Lab Research Archive 2007–2026",
+      "desc": "All 405 papers from Rekimoto Lab, collected in one volume.",
+      "venue": "Rekimoto Lab",
+      "links": [{ "name": "Project site" }]
+    }
+  ],
+  "personal": [
+    {
+      "id": "oProject1",
+      "venue": "Personal project",
+      "title": "Club Room Check-In",
+      "desc": "Students tap their ID cards on a reader to log when they enter and leave the club room.",
+      "links": [{ "name": "Demo" }, { "name": "Discord demo" }, { "name": "AA demo" }]
+    },
+    {
+      "id": "oProject2",
+      "venue": "Personal project",
+      "title": "TurtleBot3 Body Control",
+      "desc": "Steer a TurtleBot3 with your own body movements.",
+      "links": [{ "name": "Demo" }]
+    },
+    {
+      "id": "oProject3",
+      "venue": "Personal project",
+      "title": "Unitree L1 LiDAR Viewer",
+      "desc": "View point clouds from a Unitree L1 LiDAR sensor without RViz.",
+      "links": [{ "name": "Repository" }]
+    },
+    {
+      "id": "oProject4",
+      "venue": "Personal project",
+      "title": "MiniChro",
+      "desc": "Turn an Excel spreadsheet into a timeline.",
+      "links": [{ "name": "Demo" }, { "name": "User guide" }, { "name": "Repository" }]
+    },
+    {
+      "id": "oProject5",
+      "venue": "Personal project",
+      "title": "4ZIGEN Website",
+      "desc": "I treated each 4ZIGEN project as a prompt in a Japanese comedy game called ōgiri. My answer was a website that plays on what makes that project distinctive.",
+      "links": [{ "name": "4ZIGEN website" }, {}, {}, {}, {}, {}, { "name": "Nozokō" }, {}, {}]
+    },
+    {
+      "id": "oProject6",
+      "venue": "Personal project",
+      "title": "Rekimoto Lab Research Chronicle",
+      "desc": "Pan and zoom through a timeline of key projects from Rekimoto Lab. Search the text in the images to jump to a topic and trace its connections to other research.",
+      "links": [{ "name": "Project site" }]
+    },
+    {
+      "id": "oProject7",
+      "venue": "Personal project",
+      "desc": "Select a word as you read to see definitions, synonyms, translations and its origins.",
+      "links": [{ "name": "Demo" }, { "name": "Repository" }]
+    },
+    {
+      "id": "oProject8",
+      "venue": "Personal project",
+      "desc": "As questions arise in a discussion, kAIgi uses AI to find evidence and comparisons while the conversation continues.",
+      "links": [{ "name": "Project site" }]
+    }
+  ]
+}

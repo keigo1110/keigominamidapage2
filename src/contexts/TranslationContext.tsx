@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, ReactNode } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { translations, Language, TranslationKey } from '../translations';
 import { localeFromPathname, localizedPath, LOCALE_COOKIE, writeLocaleCookie } from '@/lib/locale';
 
@@ -15,7 +15,6 @@ const TranslationContext = createContext<TranslationContextType | undefined>(und
 
 export function TranslationProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/'
-  const router = useRouter()
   const language = localeFromPathname(pathname)
 
   useEffect(() => {
@@ -29,14 +28,15 @@ export function TranslationProvider({ children }: { children: ReactNode }) {
 
     writeLocaleCookie(saved)
     const next = localizedPath(pathname, saved)
-    if (next !== pathname) router.replace(next)
-  }, [pathname, router])
+    if (next !== pathname) window.location.replace(next)
+  }, [pathname])
 
   const handleSetLanguage = (lang: Language) => {
     writeLocaleCookie(lang)
     localStorage.setItem('preferredLanguage', lang)
     const next = localizedPath(pathname, lang)
-    if (next !== pathname) router.push(next)
+    // The two languages have independent page shells and document metadata.
+    if (next !== pathname) window.location.assign(next)
   }
 
   const t = (key: TranslationKey): string => {

@@ -1,0 +1,48 @@
+.socials > a {
+  color: #b3b3b6;
+  min-height: 44px;
+  transition: color .13s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.socials > a > svg {
+  pointer-events: none;
+  transform-origin: 50% 88%;
+}
+/* Fill the gap between links without moving their measured centres. */
+.socials > a::before {
+  content: "";
+  position: absolute;
+  inset: -9px min(0px, calc(50% - var(--dock-half-step, 0px))) 0;
+}
+.socials > a:is([data-dock-active],:active) {
+  color: var(--brand);
+  z-index: 1;
+}
+.socials > a:focus-visible { outline-offset: 3px; }
+.socials > a::after,
+.socials > a:is(:hover,:focus-visible)::after {
+  top: calc(100% + 1px);
+  bottom: auto;
+  color: #d2d1d4;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  line-height: 1.3;
+  font-size: clamp(11px,.86vw,13px);
+  letter-spacing: .01em;
+  text-shadow: 0 1px 3px #000, 0 1px 9px #000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+.socials > a[data-dock-label]::after {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+@media(max-width:730px) {
+  .socials > a[data-dock-label]::after { top:calc(100% - 2px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .socials > a, .socials > a::after { transition: none }
+}

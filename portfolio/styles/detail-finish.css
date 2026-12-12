@@ -1,0 +1,113 @@
+/* A filled light marks the current location. A lit edge previews a destination. */
+.planetView .pin b{
+  transition:border-color .2s,color .2s,box-shadow .22s,transform .18s;
+}
+.planetView .pin:not([aria-current]) b{
+  color:var(--pin-edge,#f6f6f6);
+  background:linear-gradient(155deg,#ffffff13,transparent 62%),#07080bef;
+  border-color:var(--pin-edge,#ffffefb0);
+  box-shadow:0 1px 5px #000a,0 0 0 1px #0004,0 0 12px var(--pin-glow,transparent);
+}
+.planetView .pin[aria-current] b{
+  color:#1b1409;
+  background:linear-gradient(148deg,#fff2ce,var(--gold) 63%,#e8bf78);
+  border-color:#fff7da;
+  box-shadow:0 1px 4px #321f1090,0 0 13px #ffd2868a;
+}
+.planetView .pin[aria-current]::before{
+  border-color:#ffe9bcb8;
+  border-top-color:#fffae8;
+  box-shadow:0 0 0 1px #1c140e50,inset 0 0 0 1px #2114033d;
+  animation:detail-arrival .42s cubic-bezier(.22,.8,.21,1);
+}
+@keyframes detail-arrival{
+  from{opacity:0;transform:scale(1.22)}
+  to{opacity:1;transform:scale(1)}
+}
+.planetView .pin::after{
+  padding:6px 10px;
+  border-radius:8px;
+  background:#121316f7;
+  border-color:#ffffff30;
+  box-shadow:0 3px 13px #0006;
+  text-wrap:balance;
+}
+.planetView .pin:focus-visible{outline-offset:2px}
+.planetView .move-globe{
+  color:#b7b9c1;
+  text-shadow:0 1px 4px #000;
+  transition:color .22s,opacity .3s;
+}
+:root.still .planetView .move-globe{color:#e2d1ae}
+
+/* The hit areas grow to at least 44 px while the controls keep their layout. */
+.planetView .pager button{
+  position:relative;
+  background:linear-gradient(165deg,#ffffff0d,transparent 75%),#060708aa;
+  border-color:#ffffff59;
+}
+.planetView .pager button::before{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border-radius:inherit;
+}
+.planetView .pager .ic,.planetView .nextplace .ic{
+  transition:color .2s,transform .24s cubic-bezier(.22,.8,.21,1);
+}
+.planetView .pager span{color:#f5f4f1}
+.planetView .nextplace span{
+  color:#afb1b8;
+  font-variant-numeric:tabular-nums;
+  transition:color .2s;
+}
+.planetView .nextplace .ic{color:#d6c8ac}
+
+/* The light follows the renderer's own elapsed time. No second animation clock. */
+.planetView:has(.dense) .pager span::before{
+  bottom:-5px;
+  height:1px;
+  background:#ffffff40;
+}
+.planetView:has(.dense) .pager span::after{
+  --tip:calc(4px + (100% - 8px) * var(--progress,0));
+  height:9px;
+  bottom:-9px;
+  left:-4px;
+  right:-4px;
+  transform:none;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at var(--tip) 50%,#fff8da 0 1px,#ffd783ba 1.5px,#ffcd7538 2.6px,transparent 4px),
+    linear-gradient(90deg,transparent 4px,#bd9453 4px,var(--gold) var(--tip),transparent var(--tip)) left center/100% 1px no-repeat;
+}
+:root.still .planetView .pager span::after{opacity:.7}
+
+@media(hover:hover){
+  .planetView .pin:hover,
+  .planetView:has(.pager [data-step="1"]:hover,.nextplace:hover) .pin[data-next],
+  .planetView:has(.pager [data-step="-1"]:hover) .pin[data-prev]{
+    --pin-edge:var(--gold);
+    --pin-glow:#ffd39375;
+  }
+  .planetView .pager button:hover{
+    border-color:var(--gold);
+    box-shadow:0 0 10px #ffc16438,inset 0 0 8px #ffc1641c;
+  }
+  .planetView:has(.pin[data-next]:hover,.pager [data-step="1"]:hover,.nextplace:hover) .nextplace :is(span,.ic){
+    color:var(--gold);
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .planetView .pager [data-step="-1"]:hover .ic{transform:translateX(-1.5px)}
+  .planetView .pager [data-step="1"]:hover .ic{transform:translateX(1.5px)}
+  .planetView .nextplace:hover .ic{transform:translateX(3px)}
+}
+.planetView:has(.pager [data-step="1"]:focus-visible,.nextplace:focus-visible) .pin[data-next],
+.planetView:has(.pager [data-step="-1"]:focus-visible) .pin[data-prev]{
+  --pin-edge:var(--gold);
+  --pin-glow:#ffd39375;
+}
+@media(prefers-reduced-motion:no-preference){
+  .planetView .pin:active b,.planetView .pager button:active .ic{transform:scale(.92)}
+}

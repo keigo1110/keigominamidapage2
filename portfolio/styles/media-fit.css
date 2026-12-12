@@ -1,0 +1,97 @@
+/* Nothing paints behind the artwork. The source rectangle, not its slot,
+   owns its corners. A common baseline keeps the text scannable on desktop. */
+.pic{
+ display:grid;grid-template:100% / 100%;place-items:center;aspect-ratio:1.63;
+ min-width:0;min-height:0;background:none
+}
+:where(.pic,.visual,#fullImage) img{
+ width:auto;height:auto;max-width:100%;max-height:100%;
+ object-fit:contain;display:block;min-height:0;min-width:0
+}
+.plate{border-radius:clamp(4px,.48vw,8px)}
+.still-photo{border-radius:clamp(11px,1.15vw,20px)}
+/* Only photographic prints taper at the very edge. Drawings and screenshots
+   remain fully opaque. The enlarged view always shows the unmasked file. */
+.pic .still-photo,.visual .still-photo{
+ mask-image:radial-gradient(ellipse farthest-corner at 50% 50%,#000 63%,#000f 70%,#000e 84%,#0009 100%)
+}
+.list .pic{aspect-ratio:1.64}
+.list .pic .still-photo{border-radius:10px}
+.list .pic .plate{border-radius:4px}
+.list .pic img{mask:none}
+/* During breakpoint changes the measured orbit and glass indicator are
+   repositioned on the next layout. Keep the outgoing transform local. */
+.tabs,.sky.solar{overflow-x:clip;overflow-clip-margin:10px}
+/* The two wakabar covers share a baseline but keep their different formats. */
+@media(min-width:731px){
+ .services .grid:not(.list){
+   grid-template-columns:var(--columns);
+   column-gap:clamp(26px,3.6vw,64px)
+ }
+}
+.services .grid:not(.list) .pic{aspect-ratio:auto;display:block}
+.services .grid:not(.list) .pic img{width:100%;max-height:none}
+.services .grid:not(.list) [data-work="safety"] .pic img{border-radius:clamp(6px,.7vw,10px)}
+.services .grid:not(.list) [data-work="tours"] .pic img{border-radius:clamp(13px,1.25vw,22px)}
+/* One image target, with its expansion affordance beside the metadata.
+   It never hides a figure legend, a face or a map credit. */
+.story,.unmapped{position:relative;min-width:0}
+:is(.story,.unmapped)>.meta{min-height:25px;align-items:center;padding-right:50px}
+.visual{
+ position:static;display:block;max-width:100%;width:fit-content;cursor:zoom-in;
+ margin-inline:auto;line-height:1.2;background:none
+}
+.visual img{max-height:min(25.6vw,440px)}
+.unmapped .visual img{max-height:min(55dvh,585px)}
+.visual .enlarge{
+ position:absolute;right:0;top:-8px;display:grid;place-items:center;
+ width:42px;height:42px;font-size:16px;color:#bebfc6;
+ transition:color .25s,transform .25s var(--ease-out);border-radius:50%;
+ background:radial-gradient(circle,#ffffff09 52%,#ffffff2b 54%,transparent 58%)
+}
+.visual:is(:hover,:focus-visible) .enlarge{color:var(--rim)}
+.visual:focus-visible{outline-offset:5px;border-radius:12px}
+.visual:has(.scene){width:100%}
+.scene{display:block;position:relative;width:100%}
+.reconstruction{display:block;aspect-ratio:1.88;width:100%;max-width:100%;height:auto}
+.sim{display:block;position:absolute;bottom:0;right:0;color:#b3bdcc;font-size:11px;line-height:1.5;letter-spacing:.02em;text-shadow:0 1px 3px #000;pointer-events:none}
+.list .sim,#fullImage .sim{display:none}
+#light,#film{
+ width:min(94vw,1180px);max-width:94vw;border:0;padding:0;color:#f5f5f7;box-shadow:none;
+ max-height:94dvh;background:none;overflow:auto;border-radius:0
+}
+:is(#light,#film)::backdrop{background:rgba(0,0,0,.954);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#light .papers-head,#film .papers-head{margin:0;padding:0 0 .8em;align-items:center}
+#light h2,#film h2{font-size:clamp(16px,1.38vw,22px);font-weight:480;line-height:1.4;text-wrap:pretty}
+#fullImage{display:grid;place-items:center;grid-template-columns:minmax(0,100%);width:100%}
+#fullImage img{
+ --limit:max(100px,min(74dvh,94dvh - 132px));
+ width:min(100%,calc(var(--limit) * var(--ratio)),calc(var(--native)*1.5));height:auto;max-height:var(--limit);max-width:100%;
+ border-radius:clamp(3px,.52vw,8px);mask:none
+}
+#fullImage .still-photo{border-radius:clamp(8px,.86vw,14px)}
+#fullImage .reconstruction{max-width:min(900px,124dvh)}
+#light .swap{display:block;min-height:44px;margin:9px auto 0;color:var(--gold);letter-spacing:.03em;font-size:15px}
+#light .swap:is(:hover,:focus-visible){color:#fff}
+#light .zoomtext,#film p{color:#bebfc4;font-size:14px;text-align:center;margin:.9em auto 0;line-height:1.68;padding:0}
+#film video{display:block;width:auto;height:auto;max-width:100%;max-height:min(73dvh,calc(94dvh - 132px));margin:auto;object-fit:contain;border-radius:12px}
+@media(min-width:731px) and (max-width:890px){.visual img{max-height:36vw}}
+@media(max-width:730px){
+ .visual img,.unmapped .visual img{max-height:min(82vw,52dvh)}
+ .grid.list .piece .pic{aspect-ratio:auto;display:block;align-self:start}
+ .list .pic img{width:100%;max-height:none}
+ .list .pic .still-photo{border-radius:6px}
+ .list .pic .plate{border-radius:3px}
+ .services .grid:not(.list) .pic img{margin-inline:auto}
+ .services .grid:not(.list) [data-work="safety"] .pic img{max-height:52dvh;width:auto}
+ #light,#film{width:91vw}
+ #light h2,#film h2{font-size:15px}
+ #light .zoomtext,#film p{font-size:13px}
+}
+@media(max-width:560px){
+ .grid:not(.list) .pic{display:block;aspect-ratio:auto;max-width:100%}
+ .grid:not(.list) .pic img{margin:auto;width:100%;max-height:none}
+ .grid:not(.list) .pic .still-photo{border-radius:13px}
+ .grid:not(.list) .pic .plate{border-radius:5px}
+}
+@media(forced-colors:active){.visual .enlarge{border:1px solid currentColor}}

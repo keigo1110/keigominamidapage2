@@ -1,0 +1,412 @@
+{
+  "research": [
+    {
+      "id": "agency-perception",
+      "title": "Can People Distinguish Human and AI Agency in Humanoid Teleoperation?",
+      "desc": "目の前のヒューマノイドを動かしているのは人間か、AIか。対話する人がその違いを見分けられるかを調べました。",
+      "venue": "UIST Adjunct '26",
+      "date": "2026.11",
+      "image": "images/can_uist2026poster.png",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://doi.org/10.1145/3830397.3841874"
+        },
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2609.06434"
+        }
+      ]
+    },
+    {
+      "id": "warping-the-workspace",
+      "title": "Warping the Workspace",
+      "desc": "Unitree G1の視野を広げたとき、操作者の手の動きをロボットの手が届く範囲にどう対応させるか。",
+      "venue": "UIST Adjunct '26",
+      "date": "2026.11",
+      "image": "images/zoomable_uist2026poster.jpg",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://doi.org/10.1145/3830397.3841893"
+        },
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2610.28712"
+        }
+      ]
+    },
+    {
+      "id": "scope-gs",
+      "title": "SCOPE-GS",
+      "desc": "空間の変化を、見る位置に合わせて3次元モデルに反映します。",
+      "venue": "空間メディアコンファレンス2026",
+      "date": "2026.07",
+      "image": "",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://www.ite.or.jp/ken/paper/20260730vAPu/"
+        }
+      ]
+    },
+    {
+      "id": "augmented-leap",
+      "title": "Augmented Leap",
+      "desc": "ドローンを背負って跳ぶと、推力が身体を持ち上げます。重力が小さくなったように感じられる跳躍を目指しました。",
+      "venue": "Augmented Humans 2026",
+      "date": "2026.03",
+      "image": "images/augmented-leap.png",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://doi.org/10.1145/3795011.3795034"
+        }
+      ]
+    },
+    {
+      "id": "incremental-gaussian-splatting",
+      "title": "Incremental Gaussian Splatting",
+      "desc": "1台のカメラで現実の空間を撮影しながら、変化した部分を3次元空間に反映します。",
+      "venue": "SIGGRAPH Asia 2024",
+      "date": "2024.12",
+      "image": "images/sigasi.jpg",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://doi.org/10.1145/3681756.3697913"
+        }
+      ]
+    },
+    {
+      "id": "recertif",
+      "title": "Recertif",
+      "desc": "ロボットに目を向けるだけで、そのロボットの作業状況を確認できるシステム。",
+      "venue": "SI2023",
+      "date": "2023.12",
+      "image": "images/Recertif.png",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202402256126174476"
+        },
+        {
+          "name": "デモ",
+          "url": "https://www.youtube.com/watch?v=RC4FkGJv0MU"
+        }
+      ]
+    },
+    {
+      "id": "fstl",
+      "title": "FSTL - Forest Segmentation & Trimming Learning",
+      "desc": "枝刈り技術の改善（スライドは藤崎が作成）",
+      "venue": "JSAI 2023",
+      "date": "2023.06",
+      "image": "images/FSTL.png",
+      "links": [
+        {
+          "name": "論文",
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2023/0/JSAI2023_1G5OS21b04/_article/-char/ja/"
+        },
+        {
+          "name": "スライド",
+          "url": "https://www.docswell.com/s/weblab/56Y6VX-2023-10-23-111938"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "id": "artwork1",
+      "title": "Geocussion",
+      "desc": "砂を叩き、押し固めてつくる楽器。砂の形を変えると、鳴る音も変わります。",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/geo.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://geohp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork2",
+      "title": "Protophysica",
+      "desc": "スーパーキャパシタでエネルギーを自在に使った制作の可能性を広げる",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/proto.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://protophysicahp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork3",
+      "title": "CottonSketchPen",
+      "desc": "プラスチックのわたで必要な時に必要なものを創る",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/cotton.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://cotton-sketch-pen-hp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork4",
+      "title": "Metransfer",
+      "desc": "液体と泡を行き来しながら、立体が次々に現れては崩れていきます。",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/met.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://metransfer.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork5",
+      "title": "Puflica",
+      "desc": "ドスン，ビュン，ストン，プカプカ．",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/puf.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://puflica.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork6",
+      "title": "覗香",
+      "desc": "香りを拡張する",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/nozo.jpeg",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://nozoko.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork7",
+      "title": "Protozoa",
+      "desc": "触れることで動き出す原生機械生物群",
+      "venue": "4ZIGEN",
+      "date": "2025",
+      "image": "images/Protozoa.png",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://protozoahp.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "artwork8",
+      "title": "Edge of Bubbles",
+      "desc": "波打ち際のように揺れ動くシャボンの泡のかたまり。",
+      "venue": "4ZIGEN",
+      "date": "2024",
+      "image": "images/eob.png",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://keigo1110.github.io/edgeofbubbles/"
+        }
+      ]
+    },
+    {
+      "id": "artwork9",
+      "title": "暦本研究室 研究収録 2007-2026",
+      "desc": "暦本研究室の論文405本を収録した研究アーカイブ。",
+      "venue": "暦本研究室",
+      "date": "2026",
+      "image": "images/rkmt-archive.png",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://lab.rekimoto.org/2026/02/28/rekimoto-lab-research-archive-2007-2026/"
+        }
+      ]
+    }
+  ],
+  "personal": [
+    {
+      "id": "oProject1",
+      "title": "入退室自動管理",
+      "desc": "学生証をカードリーダに読み込ませて部室の入退室管理をする",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/robot_room.png",
+      "links": [
+        {
+          "name": "使用デモ",
+          "url": "https://www.youtube.com/watch?v=XedxYF_UYmQ"
+        },
+        {
+          "name": "discordデモ",
+          "url": "https://www.youtube.com/watch?v=oPy740TgO-8"
+        },
+        {
+          "name": "AAデモ",
+          "url": "https://www.youtube.com/watch?v=5qL3k0K_MPc"
+        }
+      ]
+    },
+    {
+      "id": "oProject2",
+      "title": "Turtlebot3身体操作",
+      "desc": "Turtlebot3を身体操作で動かす",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/bodyop.png",
+      "links": [
+        {
+          "name": "デモ",
+          "url": "https://www.youtube.com/watch?v=-y6T3JDFr5Q"
+        }
+      ]
+    },
+    {
+      "id": "oProject3",
+      "title": "Unitree L1 LiDARの可視化",
+      "desc": "Unitree L1のLiDARで取得した点群を、RVizを使わずに表示します。",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/unilidar.png",
+      "links": [
+        {
+          "name": "リポジトリ",
+          "url": "https://github.com/keigo1110/unilidar_sdk"
+        }
+      ]
+    },
+    {
+      "id": "oProject4",
+      "title": "ミニクロ",
+      "desc": "Excelから年表を生成する",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/minikuro-title.jpg",
+      "links": [
+        {
+          "name": "デモ",
+          "url": "https://myminichronology.vercel.app/"
+        },
+        {
+          "name": "使用ガイド",
+          "url": "https://note.com/namida1110/n/nfd97132121ef"
+        },
+        {
+          "name": "リポジトリ",
+          "url": "https://github.com/keigo1110/myminichronology"
+        }
+      ]
+    },
+    {
+      "id": "oProject5",
+      "title": "4ZIGENのHP",
+      "desc": "4ZIGENの制作プロジェクトを紹介するホームページです。ホームページ芸人として、各プロジェクトの特徴を活かした大喜利形式で構成しています。",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/4zigen_hp.png",
+      "links": [
+        {
+          "name": "4ZIGEN公式サイト",
+          "url": "https://4zigenhp.vercel.app/"
+        },
+        {
+          "name": "Geocussion",
+          "url": "https://geohp.vercel.app/"
+        },
+        {
+          "name": "Protophysica",
+          "url": "https://protophysicahp.vercel.app/"
+        },
+        {
+          "name": "CottonSketchPen",
+          "url": "https://cotton-sketch-pen-hp.vercel.app/"
+        },
+        {
+          "name": "Metransfer",
+          "url": "https://metransfer.vercel.app/"
+        },
+        {
+          "name": "Puflica",
+          "url": "https://puflica.vercel.app/"
+        },
+        {
+          "name": "覗香",
+          "url": "https://nozoko.vercel.app/"
+        },
+        {
+          "name": "Protozoa",
+          "url": "https://protozoahp.vercel.app/"
+        },
+        {
+          "name": "Edge of Bubbles",
+          "url": "https://keigo1110.github.io/edgeofbubbles/"
+        }
+      ]
+    },
+    {
+      "id": "oProject6",
+      "title": "暦本研の研究年表",
+      "desc": "暦本研究室の代表的な研究を、地図のように拡大・移動しながら年表として俯瞰できるインタラクティブなアーカイブです。OCR検索により関心のあるテーマへ即座にジャンプでき、研究の流れと相互関係を直感的に理解できます。",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/rkmt-chronicle.png",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://rkmt-chronicle-viewer.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "oProject7",
+      "title": "LexiAtlas",
+      "desc": "文章中の単語を選択して辞書定義・シソーラス・多言語翻訳・語源を即座に取得できる",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/LexiAtlas.png",
+      "links": [
+        {
+          "name": "デモ",
+          "url": "https://wordtree-one.vercel.app/"
+        },
+        {
+          "name": "リポジトリ",
+          "url": "https://github.com/keigo1110/wordtree"
+        }
+      ]
+    },
+    {
+      "id": "oProject8",
+      "title": "kAIgi",
+      "desc": "議論中にAIが必要な調べものを行い、根拠や比較材料をその場に差し入れてくれるディスカッション支援ツールです。",
+      "venue": "個人制作",
+      "date": "",
+      "image": "images/kaigi.png",
+      "links": [
+        {
+          "name": "プロジェクトサイトを見る",
+          "url": "https://keigo1110.github.io/kAIgi-download/"
+        }
+      ]
+    }
+  ]
+}

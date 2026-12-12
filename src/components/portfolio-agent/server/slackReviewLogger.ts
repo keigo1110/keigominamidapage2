@@ -25,16 +25,21 @@ function truncateForSlack(value: string): string {
 
 function sanitizeSlackText(value: string): string {
   return truncateForSlack(value)
-    .replace(/```/g, "`\u200b``")
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/`/g, '｀')
     .replace(/@(channel|here|everyone)/gi, '@\u200b$1')
 }
 
-function createSlackPayload(log: RotaSlackReviewLog): { text: string } {
+function createSlackPayload(log: RotaSlackReviewLog) {
   const timestamp = new Date().toISOString()
   const route = log.pathname ?? 'unknown'
   const guide = log.guideTitle ? `${log.guideTitle} (${log.guideId ?? 'unknown'})` : log.guideId ?? 'unknown'
 
   return {
+    unfurl_links: false,
+    unfurl_media: false,
     text: [
       '*ROTA review log*',
       `Time: \`${timestamp}\``,
@@ -67,16 +72,19 @@ export async function logRotaConversationToSlack(log: RotaSlackReviewLog): Promi
   const timeout = setTimeout(() => abortController.abort(), SLACK_WEBHOOK_TIMEOUT_MS)
 
   try {
-    await fetch(webhookUrl, {
+    const response = await fetch(webhookUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(createSlackPayload(log)),
       signal: abortController.signal,
+      redirect: 'error',
     })
-  } catch (error) {
-    console.warn('Failed to send ROTA review log to Slack.', error)
+    if (!response.ok) console.warn('Slack rejected the ROTA review log.', response.status)
+  } catch {
+    // A fetch error may include the secret webhook URL.
+    console.warn('Failed to send ROTA review log to Slack.')
   } finally {
     clearTimeout(timeout)
   }
