@@ -3,6 +3,10 @@
 .tabs a>.nav-liquid-glass{width:100%;z-index:-1}
 .tabs>.nav-liquid-glass:not([style]){visibility:hidden}
 
+/* A streamed response can break inside the social icons. Reveal the lead
+   when its adjacent sky establishes the final grid height, even without JS. */
+main[data-portfolio]:not([data-zone]) .hero:not(:has(>.sky)) .lead{visibility:hidden}
+
 /* Reserve the final sky from the first paint. Empty canvases have no rims
    or labels yet. The same central light remains when the orbit starts. */
 main[data-portfolio]:not([data-zone]) .sky :is(.orb,.rings){visibility:hidden}
