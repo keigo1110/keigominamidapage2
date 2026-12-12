@@ -42,8 +42,21 @@ for (const {id, image} of Object.values(db).flat()) {
   if (image && !media[id]) throw new Error('Missing portfolio photo for ' + id)
 }
 const base = { works: db, viewingNotes: await json('viewingNotes'), identity: await json('identity'), record: await json('record') }
-const scripts = await bundle('scripts', 'archive-ui orbit-photos orbit-splats orbit-panorama orbit-rota orbit-kit orbit-dock film-world birth system spiral map-globes universe detail-finish starlight atlas-main', 'js')
+const views = await bundle('scripts', 'views archive-ui', 'js')
+const scripts = await bundle('scripts', 'orbit-photos orbit-splats orbit-panorama orbit-rota orbit-kit orbit-dock film-world birth system spiral map-globes universe detail-finish starlight atlas-main', 'js')
 const search = await read('scripts/rota-search.js')
+const bindings = 'const {media, sizes, isEn, locale, works:db, viewingNotes, identity:profile, record:records, activityLogos} = '
+const translate = 'const tr = (ja, en) => isEn ? en : ja'
+// Use the same local templates for first paint and subsequent tab changes.
+// Only the build executes this renderer. Serve the resulting HTML from Next.
+const render = new Script([
+  "'use strict'", bindings + 'data', translate, views, await read('scripts/header.js'),
+  `Object.fromEntries([...Object.keys(navs), 'rota'].map(tab => [tab, {
+    header: header(tab),
+    content: tab === 'rota' ? '' : tab === 'experience' ? archivePage(records) : overview(tab),
+  }]))`,
+].join('\n'), { filename: 'portfolio-views.js' })
+const pages = {}
 for (const locale of ['en', 'ja']) {
   const isEn = locale === 'en'
   const data = { sizes, isEn, locale, media: {
@@ -56,10 +69,11 @@ for (const locale of ['en', 'ja']) {
   }
   // Keep the logo association independent of the display language.
   data.activityLogos = base.record.Experience.map(item => item.title)
+  pages[locale] = render.runInNewContext({ data })
   const js = [
     "(() => { 'use strict'",
-    'const {media, sizes, isEn, locale, works:db, viewingNotes, identity:profile, record:records, activityLogos} = ' + JSON.stringify(data),
-    'const tr = (ja, en) => isEn ? en : ja',
+    bindings + JSON.stringify(data),
+    translate, views,
     scripts.replace('/*SEARCH*/', () => search),
     '})()',
   ].join('\n')
@@ -67,3 +81,4 @@ for (const locale of ['en', 'ja']) {
   new Script(js, {filename})
   await writeFile(join(output, filename), js)
 }
+await writeFile(join(project, 'portfolio/initial.json'), JSON.stringify(pages))

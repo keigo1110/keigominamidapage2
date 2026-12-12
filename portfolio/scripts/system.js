@@ -1,6 +1,4 @@
-const starMark='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-30 16 16)" stroke="currentColor" stroke-width="1.45" fill="none"><ellipse cx="16" cy="16" rx="15" ry="6"/><path d="M7 11A10 10 0 1 1 6.5 18"/></g><circle cx="16" cy="16" r="3" fill="currentColor"/><circle cx="4.2" cy="18.1" r="2.2" fill="currentColor"/></svg>'
 function solarOrbit(sky){
- sky.classList.add('solar')
  const ring=sky.querySelector('.rings')
  const worlds=[...sky.querySelectorAll('.orb')].map(el=>{
   const tag=el.querySelector('.tag'),rear=tag.cloneNode(true)
@@ -9,8 +7,7 @@ function solarOrbit(sky){
  })
  const lights=solarLights(sky,worlds)
  const tau=2*Math.PI,cos=Math.cos,sin=Math.sin
- const center=sky.appendChild(document.createElement('i'))
- center.className='sun';center.setAttribute('aria-hidden','true')
+
  let phase=1.84,w,h,size,prev=0,raf=0,visible=true,drag=null,blocked=0,velocity=1
  function point(a){
   const z=sin(a),u=cos(a)

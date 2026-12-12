@@ -1,6 +1,7 @@
 // Port the navigation's measured pill and the original stiffness, mass and damping.
 function glassNavigation(){
  const host=$('.tabs'),pill=host.querySelector('.nav-liquid-glass')
+ host.prepend(pill)
  const state=[0,0],goal=[0,0],velo=[0,0]
  let frame=0,last=0,ready=false
  function paint(){
@@ -34,10 +35,6 @@ function glassNavigation(){
  host.querySelectorAll('a').forEach(el=>ro.observe(el))
  return update
 }
-function market(){
- const attrs=i=>' aria-label="'+appLinks[i].name+'" href="'+appLinks[i].url+'"'+ext
- return '<div class="market"><div class="getApp"><a class="browserBadge"'+attrs(0)+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12H22 M12 2Q3.5 12 12 22Q20.5 12 12 2"/></svg><span><small>Web App</small><strong>'+tr('ブラウザで開く','Open in browser')+'</strong></span></a><a'+attrs(1)+'><img src="'+media.apple+'" alt="'+tr('App Storeからダウンロード','Download on the App Store')+'"></a><a'+attrs(2)+'><img class="gplay" src="'+media.google+'" alt="'+tr('Google Playで手に入れよう','Get it on Google Play')+'"></a></div><a class="company"'+attrs(3)+'><img src="'+media.wakabar+'" alt="wakabar">'+tr('会社情報','Company')+'</a></div>'
-}
 let skyItems=[],illustration,zoomView
 function cleanSky(){
  skyItems.forEach(t=>t.destroy());skyItems=[]
@@ -58,7 +55,6 @@ function renderOverview(){
  const small=$('.piece .reconstruction')
  if(small)skyItems.push(createCloud(small,undefined,true))
 }
-const cloudSample='<canvas class="reconstruction" role="img" aria-label="'+tr('机上の空間を部分ごとに更新する模式図','Simulation of local updates to a 3D scan of a desk')+'"></canvas><span class="sim">'+tr('机上の変化を示す模式図','Simulated scene updates')+'</span>'
 // A click pins only this project. A deliberate pause via the transport
 // carries across pages, as does the OS motion preference.
 let pinnedHere=false

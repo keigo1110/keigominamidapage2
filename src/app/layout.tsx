@@ -150,6 +150,12 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                if (location.hash && location.hash !== '#content') {
+                  const root = document.documentElement;
+                  root.classList.add('pending-fragment');
+                  // If scripts fail, the full server-rendered page remains usable.
+                  setTimeout(() => root.classList.remove('pending-fragment'), 2500);
+                }
                 try {
                   document.documentElement.classList.remove('light');
                   document.documentElement.classList.add('dark');
@@ -168,7 +174,6 @@ export default async function RootLayout({
         <SiteIdentityStructuredData />
 
         {/* Additional performance hints */}
-        <link rel="prefetch" href="/images/myface.jpg" />
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={`${geist.className} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>

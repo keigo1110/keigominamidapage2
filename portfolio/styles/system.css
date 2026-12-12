@@ -1,3 +1,33 @@
+/* The static glass fits its own link until the spring takes over. */
+.tabs a:has(>.nav-liquid-glass){isolation:isolate}
+.tabs a>.nav-liquid-glass{width:100%;z-index:-1}
+.tabs>.nav-liquid-glass:not([style]){visibility:hidden}
+
+/* Reserve the final sky from the first paint. Empty canvases have no rims
+   or labels yet. The same central light remains when the orbit starts. */
+main[data-portfolio]:not([data-zone]) .sky :is(.orb,.rings){visibility:hidden}
+main[data-portfolio]:not([data-zone]) .sky::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  radial-gradient(circle at 21% 25%,#fff9 .65px,transparent 1.1px) 0 0/139px 107px,
+  radial-gradient(circle at 45% 77%,#ffe2ab8c .7px,transparent 1.2px) 0 0/193px 163px,
+  radial-gradient(circle at 80% 61%,#d2e6ff70 .6px,transparent 1px) 0 0/89px 127px;
+ mask-image:radial-gradient(ellipse,#000 24%,transparent 75%);
+}
+main[data-zone] .sky:not(.solar) .sun{display:none}
+/* A URL fragment is only known in the browser. Don't preview the parent
+   collection while resolving a direct project or site map link. */
+html.pending-fragment main[data-portfolio]:not([data-zone]),
+html.pending-fragment main[data-portfolio]:not([data-zone])~.bottom{visibility:hidden}
+html.pending-fragment main[data-portfolio]:not([data-zone])::before{
+ content:"";visibility:visible;position:fixed;left:50%;top:46%;pointer-events:none;
+ width:4px;height:4px;border-radius:50%;background:#fff4d1;
+ box-shadow:0 0 7px 2px #ffdc96,0 0 36px 10px #ffbc544a;
+}
+@media (scripting:none){
+ #starMap,.switches,[data-essay],.kmcv-buttons{display:none}
+ .sky{cursor:default}
+}
 .sky.solar{aspect-ratio:1.57;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;-webkit-user-select:none}
 .solar.grabbing,.solar.grabbing .orb{cursor:grabbing}
 .solar .rings{transform:none}

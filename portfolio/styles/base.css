@@ -1,9 +1,5 @@
 html:root.dark{--gold:#f4d592;--muted:#a4a4ac;--line:#38383c;--head:clamp(72px,4.9vw,88px);--body:clamp(14px,1.19vw,19px);--grid:clamp(14px,1.35vw,26px);color-scheme:dark}
 button,a,input,textarea,select{min-height:0;min-width:0}
-.portfolio-index{max-width:56rem;min-height:100vh;padding:4vw 0}
-.portfolio-index article{margin:1.6rem 0}
-.portfolio-index a{display:inline-block;margin-right:1em;text-decoration:underline}
-.portfolio-index :is(h1,h2,h3){font-size:1.25em;font-weight:600}
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{scroll-behavior:auto;background:#000;color:#f6f6f7;scroll-padding-top:calc(var(--head) + 22px)}
