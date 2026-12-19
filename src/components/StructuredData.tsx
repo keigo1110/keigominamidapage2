@@ -111,6 +111,7 @@ const personSchema = {
     'https://qiita.com/keigo1110',
     'https://note.com/namida1110',
     'https://sora.chatgpt.com/profile/namida1110',
+    'https://www.tiktok.com/@keigo.minamida',
   ],
   email: 'mkeigo1110@gmail.com',
   hasOccupation: {

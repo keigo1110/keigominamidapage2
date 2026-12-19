@@ -239,7 +239,7 @@
     if (/^(?:ありがとう|ありがと|助かった|thanks)(?:ございます|ございました)?$/.test(q)) return ['どういたしまして。また気になるものがあったら聞いてね。', []]
     const network = rotaNetworks.find(({key}) => key === 'x'
       ? /^(?:桂吾|南田桂吾|keigo)?(?:さん)?の?x(?:の?アカウント|を見せて|を知りたい|を開く|のリンク|はどこ)?$|twitter|ツイッター/.test(q)
-      : q.includes(key) || (key === 'instagram' && q.includes('インスタ')) || (key === 'github' && q.includes('ギットハブ')))
+      : q.includes(key) || (key === 'instagram' && q.includes('インスタ')) || (key === 'tiktok' && q.includes('ティックトック')) || (key === 'github' && q.includes('ギットハブ')))
     if (network) return ['桂吾の' + network.title + 'はこちらから見られるよ。', [network.id]]
     if (/連絡|メール|問合|問い合わせ|sns|contact|mail|ソーシャル/.test(q)) {
       if (/sns|ソーシャル/.test(q)) return ['ホームに' + rotaNetworks.map(n=>n.title).join('、') + 'のリンクがあるよ。サービス名でも探せるよ。', ['home']]
